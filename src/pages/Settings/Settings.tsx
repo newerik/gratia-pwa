@@ -28,7 +28,7 @@ const Settings = () => {
   };
 
   return (
-    <Box p={2} display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 3 }}>
       <Typography variant="h4">{t('menu.settings')}</Typography>
 
       {/* Language */}
@@ -53,7 +53,7 @@ const Settings = () => {
         <Typography variant="subtitle1" gutterBottom>
           Header Color
         </Typography>
-        <Box display="flex" flexWrap="wrap" gap={1}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {Object.entries(HEADER_COLORS).map(([name, color]) => (
             <Button
               key={name}

@@ -47,17 +47,23 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks: {
-            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-            'mui-vendor': [
-              '@mui/material',
-              '@mui/icons-material',
-              '@emotion/react',
-              '@emotion/styled',
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/,
+              },
+              {
+                name: 'date-vendor',
+                test: /node_modules[\\/](date-fns|@mui[\\/]x-date-pickers)[\\/]/,
+              },
+              {
+                name: 'mui-vendor',
+                test: /node_modules[\\/](@mui[\\/](material|icons-material)|@emotion[\\/](react|styled))[\\/]/,
+              },
             ],
-            'date-vendor': ['date-fns', '@mui/x-date-pickers'],
           },
         },
       },

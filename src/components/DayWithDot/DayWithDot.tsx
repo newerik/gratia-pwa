@@ -1,9 +1,10 @@
 import { Badge } from '@mui/material';
-import { PickersDay } from '@mui/x-date-pickers/PickersDay';
-import type { PickersDayProps } from '@mui/x-date-pickers/PickersDay';
+import type { Theme } from '@mui/material';
+import { PickerDay } from '@mui/x-date-pickers/PickerDay';
+import type { PickerDayProps } from '@mui/x-date-pickers/PickerDay';
 import { format } from 'date-fns';
 
-export interface DayWithDotProps extends PickersDayProps {
+export interface DayWithDotProps extends PickerDayProps {
   highlightedDays?: Set<string>;
 }
 
@@ -41,13 +42,13 @@ const DayWithDot = (props: DayWithDotProps) => {
         },
       }}
     >
-      <PickersDay
+      <PickerDay
         {...other}
         outsideCurrentMonth={outsideCurrentMonth}
         day={day}
         sx={{
           ...(other.today && {
-            border: (theme) =>
+            border: (theme: Theme) =>
               `2px solid ${
                 other.selected ? theme.palette.text.primary : theme.palette.primary.main
               } !important`,

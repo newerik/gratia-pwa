@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Typography, Box, IconButton, Paper, useMediaQuery, useTheme } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +15,25 @@ import JournalView from '@/components/JournalView';
 import { useDateLocale } from '@/hooks';
 import { isContentEmpty } from '@/utils/textUtils';
 
+// --- Helpers ---
+
+const getStorageKey = (date: Date) => `gratia_entries_${format(date, 'yyyy-MM-dd')}`;
+
+const getInitialHighlightedDays = (): Set<string> => {
+  const days = new Set<string>();
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.startsWith('gratia_entries_')) {
+      const dateStr = key.replace('gratia_entries_', '');
+      const storedContent = localStorage.getItem(key);
+      if (!isContentEmpty(storedContent)) {
+        days.add(dateStr);
+      }
+    }
+  }
+  return days;
+};
+
 // --- Main Component ---
 
 const GratitudeJournal = () => {
@@ -23,42 +42,18 @@ const GratitudeJournal = () => {
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
 
   // Date State
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
 
   // Content State
-  const [content, setContent] = useState('');
+  const [content, setContent] = useState<string>(
+    () => localStorage.getItem(getStorageKey(selectedDate)) || ''
+  );
 
   // Highlighted Days State
-  const [highlightedDays, setHighlightedDays] = useState<Set<string>>(new Set());
+  const [highlightedDays, setHighlightedDays] = useState<Set<string>>(getInitialHighlightedDays);
 
   // Editing Mode (Mobile mainly)
   const [isEditing, setIsEditing] = useState(false);
-
-  // Helper to get storage key
-  const getStorageKey = (date: Date) => `gratia_entries_${format(date, 'yyyy-MM-dd')}`;
-
-  // Load highlighted days on mount
-  useEffect(() => {
-    const days = new Set<string>();
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key?.startsWith('gratia_entries_')) {
-        const dateStr = key.replace('gratia_entries_', '');
-        const storedContent = localStorage.getItem(key);
-        if (!isContentEmpty(storedContent)) {
-          days.add(dateStr);
-        }
-      }
-    }
-    setHighlightedDays(days);
-  }, []);
-
-  // Load content when date changes
-  useEffect(() => {
-    const key = getStorageKey(selectedDate);
-    const savedContent = localStorage.getItem(key);
-    setContent(savedContent || '');
-  }, [selectedDate]);
 
   // Save content logic
   const handleContentChange = (e: ContentEditableEvent) => {
@@ -84,6 +79,7 @@ const GratitudeJournal = () => {
   const handleDateChange = (value: Date | null) => {
     if (value) {
       setSelectedDate(value);
+      setContent(localStorage.getItem(getStorageKey(value)) || '');
       setIsEditing(false);
     }
   };
@@ -100,19 +96,23 @@ const GratitudeJournal = () => {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={dateLocale}>
       <Box
-        display="flex"
-        flexDirection={isDesktop ? 'row' : 'column'}
-        height="100%"
-        gap={isDesktop ? 3 : 0}
+        sx={{
+          display: 'flex',
+          flexDirection: isDesktop ? 'row' : 'column',
+          height: '100%',
+          gap: isDesktop ? 3 : 0,
+        }}
       >
         {/* LEFT / TOP: Content Area */}
         <Box
-          flexGrow={1}
-          order={isDesktop ? 1 : 2}
-          display="flex"
-          flexDirection="column"
-          gap={isDesktop || !isEditing ? 2 : 0}
-          height="100%" // Ensure it takes full height available
+          sx={{
+            flexGrow: 1,
+            order: isDesktop ? 1 : 2,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: isDesktop || !isEditing ? 2 : 0,
+            height: '100%', // Ensure it takes full height available
+          }}
         >
           {/* Header for Day */}
           <Paper
@@ -130,7 +130,7 @@ const GratitudeJournal = () => {
               backdropFilter: 'blur(4px)',
             }}
           >
-            <Box display="flex" alignItems="center" gap={1}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               {isEditing && (
                 <IconButton onClick={() => setIsEditing(false)} size="small">
                   <ArrowBackIcon />
@@ -172,9 +172,11 @@ const GratitudeJournal = () => {
 
         {/* RIGHT / TOP: Calendar */}
         <Box
-          width={isDesktop ? '350px' : '100%'}
-          order={isDesktop ? 2 : 1}
-          sx={{ display: isEditing && !isDesktop ? 'none' : 'block' }}
+          sx={{
+            width: isDesktop ? '350px' : '100%',
+            order: isDesktop ? 2 : 1,
+            display: isEditing && !isDesktop ? 'none' : 'block',
+          }}
         >
           <Paper
             elevation={2}
@@ -196,7 +198,7 @@ const GratitudeJournal = () => {
               slotProps={{
                 day: {
                   highlightedDays,
-                } as DayWithDotProps,
+                } as Partial<DayWithDotProps>,
               }}
             />
           </Paper>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Box, Checkbox, IconButton, InputBase, Paper } from '@mui/material';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import { alpha, useTheme } from '@mui/material/styles';
 import type { PrayerItem as PrayerItemType } from './types';
@@ -63,8 +63,8 @@ const PrayerItem = ({
             touchAction: 'none',
             visibility: isHovered || isFocused ? 'visible' : 'hidden',
             '@media (hover: none)': {
-                visibility: 'visible', // Always show on touch devices
-            }
+              visibility: 'visible', // Always show on touch devices
+            },
           }}
         >
           <DragIndicatorIcon fontSize="small" />
