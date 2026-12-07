@@ -53,7 +53,7 @@ const Layout = () => {
 
   const drawer = (
     <div>
-      <Toolbar />
+      <Toolbar sx={{ mt: 'env(safe-area-inset-top, 0px)' }} />
       <List>
         {menuItems.map((item) => (
           <ListItem key={item.text} disablePadding>
@@ -73,12 +73,15 @@ const Layout = () => {
   );
 
   return (
-    <Box sx={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+    <Box sx={{ display: 'flex', height: '100dvh', overflow: 'hidden' }}>
       <AppBar
         position="fixed"
         sx={{
           zIndex: (theme) => theme.zIndex.drawer + 1,
           bgcolor: headerColor,
+          pt: 'env(safe-area-inset-top, 0px)',
+          pl: 'env(safe-area-inset-left, 0px)',
+          pr: 'env(safe-area-inset-right, 0px)',
         }}
       >
         <Toolbar>
@@ -112,7 +115,11 @@ const Layout = () => {
           keepMounted: true, // Better open performance on mobile.
         }}
         sx={{
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
+          '& .MuiDrawer-paper': {
+            boxSizing: 'border-box',
+            width: drawerWidth,
+            pl: 'env(safe-area-inset-left, 0px)',
+          },
         }}
       >
         {drawer}
@@ -138,8 +145,17 @@ const Layout = () => {
           backgroundRepeat: 'no-repeat',
         }}
       >
-        <Toolbar />
-        <Box sx={{ flexGrow: 1, overflow: 'auto', minHeight: 0 }}>
+        <Toolbar sx={{ mt: 'env(safe-area-inset-top, 0px)' }} />
+        <Box
+          sx={{
+            flexGrow: 1,
+            overflow: 'auto',
+            minHeight: 0,
+            pb: 'env(safe-area-inset-bottom, 0px)',
+            pl: 'env(safe-area-inset-left, 0px)',
+            pr: 'env(safe-area-inset-right, 0px)',
+          }}
+        >
           <Outlet />
         </Box>
       </Box>
