@@ -3,7 +3,8 @@
   "menu": {
     "journal": "Hála napló",
     "prayerList": "Imalista",
-    "settings": "Beállítások"
+    "settings": "Beállítások",
+    "openDrawer": "Menü megnyitása"
   },
   "prayerList": {
     "addItem": "Elem hozzáadása",
@@ -18,7 +19,9 @@
     "loading": "Betöltés...",
     "error": "Hiba",
     "today": "Ma",
-    "edit": "Szerkesztés"
+    "edit": "Szerkesztés",
+    "delete": "Törlés",
+    "back": "Vissza"
   },
   "editor": {
     "undo": "Visszavonás",
@@ -33,11 +36,37 @@
     "numberedList": "Számozott lista",
     "outdent": "Behúzás csökkentése",
     "indent": "Behúzás növelése",
-    "clearFormatting": "Formázás törlése"
+    "clearFormatting": "Formázás törlése",
+    "emoji": "Emoji",
+    "moreOptions": "További lehetőségek"
   },
   "journal": {
     "noEntries": "Miért vagy ma hálás?",
     "editHint": "Kattints a szövegre a napló szerkesztéséhez.",
     "calendarHelp": "Válassz egy dátumot a bejegyzések megtekintéséhez vagy szerkesztéséhez."
+  },
+  "settings": {
+    "language": "Nyelv",
+    "deviceDefault": "Eszköz alapértelmezése",
+    "headerColor": "Fejléc színe",
+    "colors": {
+      "red": "Piros",
+      "orange": "Narancs",
+      "yellow": "Sárga",
+      "green": "Zöld",
+      "blue": "Kék",
+      "indigo": "Indigó",
+      "violet": "Lila"
+    }
+  },
+  "theme": {
+    "switchLabel": "Sötét mód váltása",
+    "lightMode": "Világos mód",
+    "darkMode": "Sötét mód"
+  },
+  "pwa": {
+    "newContentAvailable": "Új tartalom érhető el, kattints az újratöltés gombra a frissítéshez.",
+    "reload": "Újratöltés",
+    "close": "Bezárás"
   }
 }

@@ -1,4 +1,5 @@
 import { Switch, styled, Box } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { useAppTheme } from '@/context/ThemeContext';
 import SunIcon from '@/assets/icons/sun.svg';
 import MoonIcon from '@/assets/icons/moon.svg';
@@ -51,15 +52,16 @@ const StyledIcon = ({ src, alt, bg }: { src: string; alt: string; bg: string }) 
 );
 
 const DarkModeSwitch = () => {
+  const { t } = useTranslation();
   const { mode, toggleColorMode } = useAppTheme();
 
   return (
     <ThemeSwitch
       checked={mode === 'dark'}
       onChange={toggleColorMode}
-      icon={<StyledIcon src={SunIcon} alt="sun" bg="#ffdb10" />}
-      checkedIcon={<StyledIcon src={MoonIcon} alt="moon" bg="#2e3344" />}
-      slotProps={{ input: { 'aria-label': 'theme switch' } }}
+      icon={<StyledIcon src={SunIcon} alt={t('theme.lightMode')} bg="#ffdb10" />}
+      checkedIcon={<StyledIcon src={MoonIcon} alt={t('theme.darkMode')} bg="#2e3344" />}
+      slotProps={{ input: { 'aria-label': t('theme.switchLabel') } }}
     />
   );
 };

@@ -3,6 +3,7 @@ import { Box, Checkbox, IconButton, InputBase, Paper } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import { alpha, useTheme } from '@mui/material/styles';
+import { useTranslation } from 'react-i18next';
 import type { PrayerItem as PrayerItemType } from './types';
 
 interface PrayerItemProps {
@@ -27,6 +28,7 @@ const PrayerItem = ({
   onDragOver,
   onDrop,
 }: PrayerItemProps) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [isFocused, setIsFocused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -92,7 +94,7 @@ const PrayerItem = ({
       />
 
       {(isFocused || isHovered) && (
-        <IconButton size="small" onClick={() => onDelete(item.id)} aria-label="delete">
+        <IconButton size="small" onClick={() => onDelete(item.id)} aria-label={t('common.delete')}>
           <DeleteOutlineIcon fontSize="small" />
         </IconButton>
       )}

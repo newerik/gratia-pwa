@@ -20,8 +20,8 @@ function App() {
             <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>
+        <PWABadge />
       </Suspense>
-      <PWABadge />
     </BrowserRouter>
   );
 }

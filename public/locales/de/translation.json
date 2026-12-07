@@ -3,7 +3,8 @@
   "menu": {
     "journal": "Dankbarkeitstagebuch",
     "prayerList": "Gebetsliste",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "openDrawer": "Menü öffnen"
   },
   "prayerList": {
     "addItem": "Element hinzufügen",
@@ -18,7 +19,9 @@
     "loading": "Laden...",
     "error": "Fehler",
     "today": "Heute",
-    "edit": "Bearbeiten"
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "back": "Zurück"
   },
   "editor": {
     "undo": "Rückgängig",
@@ -33,11 +36,37 @@
     "numberedList": "Nummerierte Liste",
     "outdent": "Einzug verringern",
     "indent": "Einzug vergrößern",
-    "clearFormatting": "Formatierung löschen"
+    "clearFormatting": "Formatierung löschen",
+    "emoji": "Emoji",
+    "moreOptions": "Weitere Optionen"
   },
   "journal": {
     "noEntries": "Wofür bist du heute dankbar?",
     "editHint": "Klicke auf den Text, um dein Tagebuch zu bearbeiten.",
     "calendarHelp": "Wähle ein Datum aus, um Einträge anzuzeigen oder zu bearbeiten."
+  },
+  "settings": {
+    "language": "Sprache",
+    "deviceDefault": "Gerätestandard",
+    "headerColor": "Kopfzeilenfarbe",
+    "colors": {
+      "red": "Rot",
+      "orange": "Orange",
+      "yellow": "Gelb",
+      "green": "Grün",
+      "blue": "Blau",
+      "indigo": "Indigo",
+      "violet": "Violett"
+    }
+  },
+  "theme": {
+    "switchLabel": "Dunkelmodus umschalten",
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus"
+  },
+  "pwa": {
+    "newContentAvailable": "Neue Inhalte verfügbar, klicke auf Neu laden, um zu aktualisieren.",
+    "reload": "Neu laden",
+    "close": "Schließen"
   }
 }

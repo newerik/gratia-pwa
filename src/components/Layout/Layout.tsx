@@ -84,7 +84,7 @@ const Layout = () => {
         <Toolbar>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
+            aria-label={t('menu.openDrawer')}
             edge="start"
             onClick={handleDrawerToggle}
             sx={{ mr: 2 }}

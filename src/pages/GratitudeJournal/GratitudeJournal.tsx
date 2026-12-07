@@ -89,9 +89,7 @@ const GratitudeJournal = () => {
 
   // Title formatting
   const dateTitle = format(selectedDate, 'PPP', { locale: dateLocale });
-  const displayTitle = isToday(selectedDate)
-    ? `${dateTitle} (${t('common.today', 'Today')})`
-    : dateTitle;
+  const displayTitle = isToday(selectedDate) ? `${dateTitle} (${t('common.today')})` : dateTitle;
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={dateLocale}>
@@ -132,7 +130,11 @@ const GratitudeJournal = () => {
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               {isEditing && (
-                <IconButton onClick={() => setIsEditing(false)} size="small">
+                <IconButton
+                  onClick={() => setIsEditing(false)}
+                  size="small"
+                  aria-label={t('common.back')}
+                >
                   <ArrowBackIcon />
                 </IconButton>
               )}
@@ -160,12 +162,7 @@ const GratitudeJournal = () => {
             {isEditing ? (
               <TextEditor content={content} onChange={handleContentChange} theme={theme} />
             ) : (
-              <JournalView
-                content={content}
-                noEntriesText={t('journal.noEntries', 'No entries for this day.')}
-                editHintText={t('journal.editHint', 'Click on the text to edit your journal.')}
-                onEdit={() => setIsEditing(true)}
-              />
+              <JournalView content={content} onEdit={() => setIsEditing(true)} />
             )}
           </Paper>
         </Box>
@@ -209,7 +206,7 @@ const GratitudeJournal = () => {
               color="text.secondary"
               sx={{ mt: 2, display: 'block', textAlign: 'center' }}
             >
-              {t('journal.calendarHelp', 'Select a date to view or edit entries.')}
+              {t('journal.calendarHelp')}
             </Typography>
           )}
         </Box>

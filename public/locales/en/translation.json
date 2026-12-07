@@ -3,7 +3,8 @@
   "menu": {
     "journal": "Gratitude Journal",
     "prayerList": "Prayer List",
-    "settings": "Settings"
+    "settings": "Settings",
+    "openDrawer": "Open menu"
   },
   "prayerList": {
     "addItem": "Add item",
@@ -18,7 +19,9 @@
     "loading": "Loading...",
     "error": "Error",
     "today": "Today",
-    "edit": "Edit"
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back"
   },
   "editor": {
     "undo": "Undo",
@@ -33,11 +36,37 @@
     "numberedList": "Numbered list",
     "outdent": "Decrease indent",
     "indent": "Increase indent",
-    "clearFormatting": "Clear formatting"
+    "clearFormatting": "Clear formatting",
+    "emoji": "Emoji",
+    "moreOptions": "More options"
   },
   "journal": {
     "noEntries": "What you are grateful for today?",
     "editHint": "Click on the text to edit your journal.",
     "calendarHelp": "Select a date to view or edit entries."
+  },
+  "settings": {
+    "language": "Language",
+    "deviceDefault": "Device default",
+    "headerColor": "Header Color",
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet"
+    }
+  },
+  "theme": {
+    "switchLabel": "Toggle dark mode",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "pwa": {
+    "newContentAvailable": "New content available, click on reload button to update.",
+    "reload": "Reload",
+    "close": "Close"
   }
 }

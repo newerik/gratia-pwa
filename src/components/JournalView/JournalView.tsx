@@ -1,15 +1,15 @@
 import { Box, Button, Typography, useTheme } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
+import { useTranslation } from 'react-i18next';
 import { isContentEmpty } from '@/utils/textUtils';
 
 export interface JournalViewProps {
   content: string;
-  noEntriesText: string;
-  editHintText: string;
   onEdit: () => void;
 }
 
-const JournalView = ({ content, noEntriesText, editHintText, onEdit }: JournalViewProps) => {
+const JournalView = ({ content, onEdit }: JournalViewProps) => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isEmpty = isContentEmpty(content);
 
@@ -31,7 +31,7 @@ const JournalView = ({ content, noEntriesText, editHintText, onEdit }: JournalVi
           onClick={onEdit}
           sx={{ color: 'white' }}
         >
-          {noEntriesText}
+          {t('journal.noEntries')}
         </Button>
       </Box>
     );
@@ -65,7 +65,7 @@ const JournalView = ({ content, noEntriesText, editHintText, onEdit }: JournalVi
           pb: 0.5,
         }}
       >
-        {editHintText}
+        {t('journal.editHint')}
       </Typography>
       <div
         dangerouslySetInnerHTML={{ __html: content }}

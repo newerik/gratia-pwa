@@ -96,7 +96,11 @@ const PrayerList = () => {
         // Archived View
         <Box>
           <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-            <IconButton onClick={() => setShowArchivedView(false)} edge="start">
+            <IconButton
+              onClick={() => setShowArchivedView(false)}
+              edge="start"
+              aria-label={t('common.back')}
+            >
               <ArrowBackIcon />
             </IconButton>
             <Typography variant="h6" sx={{ ml: 1 }}>

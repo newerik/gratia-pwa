@@ -1,8 +1,10 @@
 import './PWABadge.css';
 
+import { useTranslation } from 'react-i18next';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 
 function PWABadge() {
+  const { t } = useTranslation();
   // periodic sync is disabled, change the value to enable it, the period is in milliseconds
   // You can remove onRegisteredSW callback and registerPeriodicSync function
   const period = 0;
@@ -33,14 +35,14 @@ function PWABadge() {
       {needRefresh && (
         <div className="PWABadge-toast">
           <div className="PWABadge-message">
-            <span id="toast-message">New content available, click on reload button to update.</span>
+            <span id="toast-message">{t('pwa.newContentAvailable')}</span>
           </div>
           <div className="PWABadge-buttons">
             <button className="PWABadge-toast-button" onClick={() => updateServiceWorker(true)}>
-              Reload
+              {t('pwa.reload')}
             </button>
             <button className="PWABadge-toast-button" onClick={() => close()}>
-              Close
+              {t('pwa.close')}
             </button>
           </div>
         </div>
