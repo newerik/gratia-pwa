@@ -9,7 +9,6 @@ interface ThemeContextType {
   appIcon: AppIconKey;
   toggleColorMode: () => void;
   setAppHeaderColor: (color: string) => void;
-  setAppIcon: (icon: AppIconKey) => void;
 }
 
 export const ThemeContext = createContext<ThemeContextType>({
@@ -18,7 +17,6 @@ export const ThemeContext = createContext<ThemeContextType>({
   appIcon: DEFAULT_APP_ICON,
   toggleColorMode: () => {},
   setAppHeaderColor: () => {},
-  setAppIcon: () => {},
 });
 
 export const useAppTheme = () => useContext(ThemeContext);

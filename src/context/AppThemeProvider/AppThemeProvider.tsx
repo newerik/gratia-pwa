@@ -2,8 +2,7 @@ import { useEffect, useState, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 import type { PaletteMode } from '@mui/material';
-import { DEFAULT_APP_ICON, getAppIconPath, HEADER_COLORS, isAppIconKey } from '@/types/theme';
-import type { AppIconKey } from '@/types/theme';
+import { getAppIconKeyForColor, getAppIconPath, HEADER_COLORS } from '@/types/theme';
 import { ThemeContext } from '@/context/ThemeContext';
 
 export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -18,10 +17,7 @@ export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
     return savedColor || HEADER_COLORS.Violet;
   });
 
-  const [appIcon, setAppIconState] = useState<AppIconKey>(() => {
-    const savedIcon = localStorage.getItem('appIcon');
-    return isAppIconKey(savedIcon) ? savedIcon : DEFAULT_APP_ICON;
-  });
+  const appIcon = getAppIconKeyForColor(headerColor);
 
   useEffect(() => {
     const href = getAppIconPath(appIcon);
@@ -56,10 +52,6 @@ export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
       setAppHeaderColor: (color: string) => {
         setHeaderColorState(color);
         localStorage.setItem('headerColor', color);
-      },
-      setAppIcon: (icon: AppIconKey) => {
-        setAppIconState(icon);
-        localStorage.setItem('appIcon', icon);
       },
       mode,
       headerColor,

@@ -49,8 +49,7 @@
   "settings": {
     "language": "Langue",
     "deviceDefault": "Par défaut de l'appareil",
-    "headerColor": "Couleur de l'en-tête",
-    "appIcon": "Icône de l'application",
+    "themeColor": "Couleur du thème",
     "colors": {
       "red": "Rouge",
       "orange": "Orange",
@@ -91,7 +90,7 @@
       },
       "customization": {
         "title": "Personnalisation",
-        "description": "Basculez entre le mode clair et sombre, choisissez parmi 7 couleurs d'en-tête et utilisez l'application en plusieurs langues."
+        "description": "Basculez entre le mode clair et sombre, choisissez parmi 7 couleurs de thème et utilisez l'application en plusieurs langues."
       }
     },
     "creditsTitle": "Crédits et licences",

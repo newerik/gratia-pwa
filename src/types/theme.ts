@@ -16,8 +16,9 @@ export type AppIconKey = (typeof APP_ICONS)[number];
 
 export const DEFAULT_APP_ICON: AppIconKey = 'violet';
 
-export function isAppIconKey(value: string | null): value is AppIconKey {
-  return value !== null && (APP_ICONS as readonly string[]).includes(value);
+export function getAppIconKeyForColor(color: string): AppIconKey {
+  const entry = Object.entries(HEADER_COLORS).find(([, hex]) => hex === color);
+  return entry ? (entry[0].toLowerCase() as AppIconKey) : DEFAULT_APP_ICON;
 }
 
 export function getAppIconPath(icon: AppIconKey): string {

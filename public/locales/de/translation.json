@@ -49,8 +49,7 @@
   "settings": {
     "language": "Sprache",
     "deviceDefault": "Gerätestandard",
-    "headerColor": "Kopfzeilenfarbe",
-    "appIcon": "App-Symbol",
+    "themeColor": "Themenfarbe",
     "colors": {
       "red": "Rot",
       "orange": "Orange",
@@ -91,7 +90,7 @@
       },
       "customization": {
         "title": "Anpassung",
-        "description": "Wechsle zwischen hellem und dunklem Modus, wähle aus 7 Kopfzeilenfarben und nutze die App in mehreren Sprachen."
+        "description": "Wechsle zwischen hellem und dunklem Modus, wähle aus 7 Themenfarben und nutze die App in mehreren Sprachen."
       }
     },
     "creditsTitle": "Danksagungen & Lizenzen",

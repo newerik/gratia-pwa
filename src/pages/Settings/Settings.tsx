@@ -3,7 +3,7 @@ import { Typography, Box, FormControl, InputLabel, Select, MenuItem, Button } fr
 import type { SelectChangeEvent } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { useAppTheme } from '@/context/ThemeContext';
-import { APP_ICONS, getAppIconPath, HEADER_COLORS } from '@/types/theme';
+import { getAppIconKeyForColor, getAppIconPath, HEADER_COLORS } from '@/types/theme';
 
 const getSelectorButtonSx = (selected: boolean) => ({
   display: 'flex',
@@ -23,7 +23,7 @@ const getSelectorButtonSx = (selected: boolean) => ({
 
 const Settings = () => {
   const { t, i18n } = useTranslation();
-  const { headerColor, setAppHeaderColor, appIcon, setAppIcon } = useAppTheme();
+  const { headerColor, setAppHeaderColor } = useAppTheme();
 
   // Determine current selection: if localStorage has a value, use it; otherwise 'system'
   const [currentSelection, setCurrentSelection] = useState(
@@ -67,59 +67,23 @@ const Settings = () => {
         </Select>
       </FormControl>
 
-      {/* Header Color */}
+      {/* Theme Color */}
       <Box>
         <Typography variant="subtitle1" gutterBottom>
-          {t('settings.headerColor')}
+          {t('settings.themeColor')}
         </Typography>
         <Box
           role="group"
-          aria-label={t('settings.headerColor')}
+          aria-label={t('settings.themeColor')}
           sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}
         >
           {Object.entries(HEADER_COLORS).map(([name, color]) => {
             const selected = headerColor === color;
+            const iconKey = getAppIconKeyForColor(color);
             return (
               <Button
                 key={name}
                 onClick={() => handleColorChange(color)}
-                variant="outlined"
-                aria-pressed={selected}
-                sx={getSelectorButtonSx(selected)}
-              >
-                <Box
-                  sx={{
-                    width: 32,
-                    height: 32,
-                    bgcolor: color,
-                    borderRadius: 1,
-                    border: '1px solid rgba(0,0,0,0.1)',
-                    flexShrink: 0,
-                  }}
-                />
-                <Typography>{t(`settings.colors.${name.toLowerCase()}`)}</Typography>
-              </Button>
-            );
-          })}
-        </Box>
-      </Box>
-
-      {/* App Icon */}
-      <Box>
-        <Typography variant="subtitle1" gutterBottom>
-          {t('settings.appIcon')}
-        </Typography>
-        <Box
-          role="group"
-          aria-label={t('settings.appIcon')}
-          sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}
-        >
-          {APP_ICONS.map((iconKey) => {
-            const selected = appIcon === iconKey;
-            return (
-              <Button
-                key={iconKey}
-                onClick={() => setAppIcon(iconKey)}
                 variant="outlined"
                 aria-pressed={selected}
                 sx={getSelectorButtonSx(selected)}

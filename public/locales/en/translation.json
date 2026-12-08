@@ -49,8 +49,7 @@
   "settings": {
     "language": "Language",
     "deviceDefault": "Device default",
-    "headerColor": "Header Color",
-    "appIcon": "App Icon",
+    "themeColor": "Theme Color",
     "colors": {
       "red": "Red",
       "orange": "Orange",
@@ -91,7 +90,7 @@
       },
       "customization": {
         "title": "Customization",
-        "description": "Switch between light and dark modes, choose from 7 header colors, and use the app in multiple languages."
+        "description": "Switch between light and dark modes, choose from 7 theme colors, and use the app in multiple languages."
       }
     },
     "creditsTitle": "Credits & Licenses",

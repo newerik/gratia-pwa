@@ -49,8 +49,7 @@
   "settings": {
     "language": "Nyelv",
     "deviceDefault": "Eszköz alapértelmezése",
-    "headerColor": "Fejléc színe",
-    "appIcon": "Alkalmazás ikon",
+    "themeColor": "Témaszín",
     "colors": {
       "red": "Piros",
       "orange": "Narancs",
@@ -91,7 +90,7 @@
       },
       "customization": {
         "title": "Testreszabás",
-        "description": "Válts világos és sötét mód között, válassz a 7 fejlécszín közül, és használd több nyelven az alkalmazást."
+        "description": "Válts világos és sötét mód között, válassz a 7 témaszín közül, és használd több nyelven az alkalmazást."
       }
     },
     "creditsTitle": "Készítők és licencek",
