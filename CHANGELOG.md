@@ -1,0 +1,30 @@
+# Changelog
+
+## 0.10.0 (2026-12-08)
+
+### Features
+
+- add About page and customizable app icon selection ([3cd7d92](https://github.com/newerik/gratia-pwa/commit/3cd7d929d13e70a512a357d77512b3ec06b758f6))
+- Add calendar day indicators and refactor DayWithDot component ([92312e7](https://github.com/newerik/gratia-pwa/commit/92312e7610819360f09ae35154e201985aea40c6))
+- add device default language, new languages, and color picker UI ([37e378d](https://github.com/newerik/gratia-pwa/commit/37e378dc65c3d8c39a67b8a12222aed979297aac))
+- add device default language, new languages, and migrate to Playwright ([7984a82](https://github.com/newerik/gratia-pwa/commit/7984a82cd44e2a8440d35012bd93dae6087604ba))
+- add dynamic Android launcher icon and theme syncing, Vite themed icons, and version sync (v0.9.0) ([624d279](https://github.com/newerik/gratia-pwa/commit/624d2793f4c890241753ded0235e89b468a7d80c))
+- add initial concept document outlining PWA features, design, and tech stack. ([968846c](https://github.com/newerik/gratia-pwa/commit/968846caad819fa9b325857acf777a49b18ebe66))
+- add multi-list support with color-coded lists and item moving in Prayer List ([4101c21](https://github.com/newerik/gratia-pwa/commit/4101c2121218cd7a2c9d137ce5e705ab3fdd68e8))
+- Add SFTP deployment script, associated build commands, and environment variable configuration for PWA deployment. ([16ca481](https://github.com/newerik/gratia-pwa/commit/16ca48110c822225754d90576e8fcfa22e130891))
+- Add SVG favicon. ([ab26935](https://github.com/newerik/gratia-pwa/commit/ab269354c31f52b3dfcef7c6d2248721cd647252))
+- add Tauri v2 Android mobile app support alongside web PWA build ([623e4f3](https://github.com/newerik/gratia-pwa/commit/623e4f3c7b1e1b2dcd1ac61a4f6717defcc514db))
+- **i18n:** update html lang attribute on language change ([9136a58](https://github.com/newerik/gratia-pwa/commit/9136a589f228038de06de808c17642a0e75e8e87))
+- implement core app structure with MUI, routing, i18n, and theme context ([2b3bda7](https://github.com/newerik/gratia-pwa/commit/2b3bda727827910dd42931b427a08c858def5759))
+- implement Gratitude Journal with MUI DatePicker, bug fixes, and layout improvements ([1fabf03](https://github.com/newerik/gratia-pwa/commit/1fabf0386269dd74ba56f5cfb844ac7057e5c69f))
+- Implement Prayer List page ([8194de2](https://github.com/newerik/gratia-pwa/commit/8194de23155e6b1c945fd5f529cf3c442a652129))
+- Initialize PWA setup with new favicons and basic application structure. ([975c40a](https://github.com/newerik/gratia-pwa/commit/975c40ad882543714c398816e10210c774d07ba7))
+- initialize React PWA project with Vite and PWA plugin ([cd6b9a4](https://github.com/newerik/gratia-pwa/commit/cd6b9a4add5644d9f7caf89bf78dd524ccf687fd))
+- internationalize application with multi-language support and add e2e tests ([65e141b](https://github.com/newerik/gratia-pwa/commit/65e141b72db07ef28390e381b536cf667e358c22))
+- optimize Journal UI for mobile and improve editor ([7b27f72](https://github.com/newerik/gratia-pwa/commit/7b27f7214c54a2f1ce0abe77770d1e97ffcd9322))
+- optimize Journal UI for mobile and improve editor ([389554a](https://github.com/newerik/gratia-pwa/commit/389554a03c2e448e321b0a6cf9453db5669dfcf2))
+- redesign Gratitude Journal, add Android deploy, and auto-sync Tauri icons ([ecef492](https://github.com/newerik/gratia-pwa/commit/ecef4925204d7e44cb383a4fd01a21a9ee61db2e))
+- redesign Prayer List with active/archived tabs and undo snackbar ([5035bc5](https://github.com/newerik/gratia-pwa/commit/5035bc54bd89a20cf7cbbfa347933f69e7dafb67))
+- setup release automation, database layer, and documentation ([69d2fd8](https://github.com/newerik/gratia-pwa/commit/69d2fd86109373165484aab32e03cb7348be03e9))
+- support auto, model, and wireless mDNS device resolution in Android deploy script ([82f93c5](https://github.com/newerik/gratia-pwa/commit/82f93c55b7d6cebedfa15a722155850ccd0eb59e))
+- unify header color and app icon into single theme color setting ([2066b0b](https://github.com/newerik/gratia-pwa/commit/2066b0bcf20db7b8fc12d2444870f9aeac974973))
