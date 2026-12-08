@@ -3,151 +3,306 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  APP_ICONS,
+  DEFAULT_APP_ICON,
+  ICON_PALETTES,
+  type AppIconKey,
+} from '../src/types/iconPalettes.ts';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const ROOT_DIR = path.resolve(path.dirname(SCRIPT_PATH), '..');
 const FAVICON_PATH = path.join(ROOT_DIR, 'public', 'favicon.svg');
-const DEFAULT_BG_COLOR = '#63147a';
+const ICON_PALETTES_PATH = path.join(ROOT_DIR, 'src', 'types', 'iconPalettes.ts');
+const ANDROID_RES_DIR = path.join(
+  ROOT_DIR,
+  'src-tauri',
+  'gen',
+  'android',
+  'app',
+  'src',
+  'main',
+  'res'
+);
+const ANDROID_DRAWABLE_DIR = path.join(ANDROID_RES_DIR, 'drawable');
+const ANDROID_MIPMAP_V26_DIR = path.join(ANDROID_RES_DIR, 'mipmap-anydpi-v26');
+const ANDROID_MIPMAP_ANYDPI_DIR = path.join(ANDROID_RES_DIR, 'mipmap-anydpi');
+const REDUNDANT_ANDROID_DENSITIES = [
+  'mipmap-mdpi',
+  'mipmap-hdpi',
+  'mipmap-xhdpi',
+  'mipmap-xxhdpi',
+  'mipmap-xxxhdpi',
+] as const;
 
-const SENTINEL_OUTPUTS = [
+const DESKTOP_SENTINEL_OUTPUTS = [
   path.join(ROOT_DIR, 'src-tauri', 'icons', 'icon.png'),
   path.join(ROOT_DIR, 'src-tauri', 'icons', '32x32.png'),
   path.join(ROOT_DIR, 'src-tauri', 'icons', '128x128.png'),
   path.join(ROOT_DIR, 'src-tauri', 'icons', '128x128@2x.png'),
   path.join(ROOT_DIR, 'src-tauri', 'icons', 'icon.icns'),
   path.join(ROOT_DIR, 'src-tauri', 'icons', 'icon.ico'),
-  path.join(
-    ROOT_DIR,
-    'src-tauri',
-    'gen',
-    'android',
-    'app',
-    'src',
-    'main',
-    'res',
-    'mipmap-anydpi-v26',
-    'ic_launcher.xml'
-  ),
-  path.join(
-    ROOT_DIR,
-    'src-tauri',
-    'gen',
-    'android',
-    'app',
-    'src',
-    'main',
-    'res',
-    'mipmap-xxxhdpi',
-    'ic_launcher_foreground.png'
-  ),
-  path.join(
-    ROOT_DIR,
-    'src-tauri',
-    'gen',
-    'android',
-    'app',
-    'src',
-    'main',
-    'res',
-    'mipmap-xxxhdpi',
-    'ic_launcher_background.png'
-  ),
-  path.join(
-    ROOT_DIR,
-    'src-tauri',
-    'gen',
-    'android',
-    'app',
-    'src',
-    'main',
-    'res',
-    'mipmap-xxxhdpi',
-    'ic_launcher_monochrome.png'
-  ),
 ];
 
-function extractRequired(source: string, pattern: RegExp, label: string): string {
-  const match = pattern.exec(source);
-  if (!match?.[0]) {
-    throw new Error(`Could not extract ${label} from ${FAVICON_PATH}`);
-  }
-  return match[0];
-}
+const ANDROID_VECTOR_OUTPUTS = [
+  path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_light.xml'),
+  path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_dark.xml'),
+  path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_mono.xml'),
+  path.join(ANDROID_MIPMAP_V26_DIR, 'ic_launcher.xml'),
+  path.join(ANDROID_MIPMAP_ANYDPI_DIR, 'ic_launcher.xml'),
+  ...APP_ICONS.flatMap((icon) => [
+    path.join(ANDROID_DRAWABLE_DIR, `ic_launcher_bg_${icon}.xml`),
+    path.join(ANDROID_MIPMAP_V26_DIR, `ic_launcher_${icon}.xml`),
+    path.join(ANDROID_MIPMAP_ANYDPI_DIR, `ic_launcher_${icon}.xml`),
+  ]),
+];
 
-function extractBgStopColor(defsBlock: string): string {
-  const bgGradientMatch = /<linearGradient[^>]*id="bg"[^>]*>([\s\S]*?)<\/linearGradient>/.exec(
-    defsBlock
-  );
-  if (!bgGradientMatch?.[1]) {
-    return DEFAULT_BG_COLOR;
-  }
+function extractEmblemPathData(svgSource: string): string {
+  const emblemGroupMatch = /<g\s+transform="[^"]*"[^>]*>([\s\S]*?)<\/g>/.exec(svgSource);
+  const searchScope = emblemGroupMatch?.[1] ?? svgSource;
+  const pathDataMatch = /<path\b[^>]*\bd="([^"]+)"/.exec(searchScope);
 
-  const stopColors = Array.from(
-    bgGradientMatch[1].matchAll(/<stop[^>]*stop-color="([^"]+)"[^>]*\/?>/g),
-    (match) => match[1]
-  );
-
-  return stopColors[1] ?? stopColors[0] ?? DEFAULT_BG_COLOR;
-}
-
-function extractBackgroundRects(svgSource: string): string {
-  const clipGroupMatch = /<g\s+clip-path="url\(#clip\)"[^>]*>([\s\S]*?)<\/g>\s*<\/svg>/.exec(
-    svgSource
-  );
-  const searchScope = clipGroupMatch?.[1] ?? svgSource;
-  const withoutEmblemGroup = searchScope.replace(/<g\s+transform="[^"]*"[\s\S]*?<\/g>/g, '');
-  const rects = Array.from(
-    withoutEmblemGroup.matchAll(/<rect\b[^>]*\/?>/g),
-    (match) => `  ${match[0].trim()}`
-  );
-
-  if (rects.length === 0) {
-    throw new Error(`Could not extract background <rect> elements from ${FAVICON_PATH}`);
+  if (!pathDataMatch?.[1]) {
+    throw new Error(`Could not extract emblem <path d="..."> from ${FAVICON_PATH}`);
   }
 
-  return rects.join('\n');
+  return pathDataMatch[1].replace(/\s+/g, ' ').trim();
 }
 
-function buildAndroidBackgroundSvg(defsBlock: string, bgRects: string): string {
-  return `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-  ${defsBlock}
-${bgRects}
-</svg>
+function toAndroidColor(hex: string, opacity = 1): string {
+  const cleanHex = hex.trim().replace(/^#/, '');
+  if (!/^[0-9a-fA-F]{6}$/.test(cleanHex)) {
+    throw new Error(`Expected 6-digit hex color, got "${hex}"`);
+  }
+
+  const clampedOpacity = Math.max(0, Math.min(1, opacity));
+  const alphaHex = Math.round(clampedOpacity * 255)
+    .toString(16)
+    .padStart(2, '0');
+
+  return `#${alphaHex}${cleanHex}`.toUpperCase();
+}
+
+function buildEmblemGradientVectorXml(
+  pathData: string,
+  stops: readonly [string, string, string]
+): string {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+  <group
+      android:translateX="96"
+      android:translateY="96"
+      android:scaleX="0.52"
+      android:scaleY="0.52">
+    <path
+        android:pathData="${pathData}"
+        android:fillType="evenOdd">
+      <aapt:attr name="android:fillColor">
+        <gradient
+            android:type="linear"
+            android:startX="60"
+            android:startY="40"
+            android:endX="340"
+            android:endY="360">
+          <item android:offset="0.0" android:color="${toAndroidColor(stops[0])}" />
+          <item android:offset="0.55" android:color="${toAndroidColor(stops[1])}" />
+          <item android:offset="1.0" android:color="${toAndroidColor(stops[2])}" />
+        </gradient>
+      </aapt:attr>
+    </path>
+  </group>
+</vector>
 `;
 }
 
-function buildAndroidForegroundSvg(defsBlock: string, emblemPath: string): string {
-  return `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-  ${defsBlock}
-  <g transform="translate(96 96) scale(0.52)">
-    ${emblemPath}
-  </g>
-</svg>
+function buildEmblemMonoVectorXml(pathData: string): string {
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+  <group
+      android:translateX="96"
+      android:translateY="96"
+      android:scaleX="0.52"
+      android:scaleY="0.52">
+    <path
+        android:pathData="${pathData}"
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd" />
+  </group>
+</vector>
 `;
 }
 
-function buildAndroidMonochromeSvg(emblemPath: string): string {
-  const monoPath = emblemPath.replace(/fill="[^"]*"/, 'fill="#ffffff"');
-  const pathWithFill = monoPath.includes('fill=')
-    ? monoPath
-    : monoPath.replace('<path', '<path fill="#ffffff"');
+function buildBackgroundVectorXml(icon: AppIconKey): string {
+  const palette = ICON_PALETTES[icon];
+  const glowColor = toAndroidColor(palette.glow.color, palette.glow.opacity);
 
-  return `<svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-  <g transform="translate(96 96) scale(0.52)">
-    ${pathWithFill}
-  </g>
-</svg>
+  return `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="400"
+    android:viewportHeight="400">
+  <path android:pathData="M0,0h400v400h-400z">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:type="linear"
+          android:startX="60"
+          android:startY="40"
+          android:endX="340"
+          android:endY="380">
+        <item android:offset="0.0" android:color="${toAndroidColor(palette.bg[0])}" />
+        <item android:offset="1.0" android:color="${toAndroidColor(palette.bg[1])}" />
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path android:pathData="M0,0h400v400h-400z">
+    <aapt:attr name="android:fillColor">
+      <gradient
+          android:type="radial"
+          android:centerX="288"
+          android:centerY="96"
+          android:gradientRadius="208">
+        <item android:offset="0.0" android:color="${glowColor}" />
+        <item android:offset="1.0" android:color="#00000000" />
+      </gradient>
+    </aapt:attr>
+  </path>
+</vector>
 `;
+}
+
+function buildAdaptiveIconXml(icon: AppIconKey): string {
+  const { markVariant } = ICON_PALETTES[icon];
+  return `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+  <background android:drawable="@drawable/ic_launcher_bg_${icon}" />
+  <foreground android:drawable="@drawable/ic_launcher_emblem_${markVariant}" />
+  <monochrome android:drawable="@drawable/ic_launcher_emblem_mono" />
+</adaptive-icon>
+`;
+}
+
+function buildLegacyLayerListXml(icon: AppIconKey): string {
+  const { markVariant } = ICON_PALETTES[icon];
+  return `<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:drawable="@drawable/ic_launcher_bg_${icon}" />
+  <item android:drawable="@drawable/ic_launcher_emblem_${markVariant}" />
+</layer-list>
+`;
+}
+
+function removeRedundantAndroidLauncherPngs(): void {
+  for (const densityDirName of REDUNDANT_ANDROID_DENSITIES) {
+    const densityDir = path.join(ANDROID_RES_DIR, densityDirName);
+    if (!fs.existsSync(densityDir)) {
+      continue;
+    }
+
+    for (const entry of fs.readdirSync(densityDir)) {
+      if (/^ic_launcher.*\.png$/.test(entry)) {
+        fs.rmSync(path.join(densityDir, entry), { force: true });
+      }
+    }
+
+    if (fs.readdirSync(densityDir).length === 0) {
+      fs.rmdirSync(densityDir);
+    }
+  }
+
+  fs.rmSync(path.join(ANDROID_RES_DIR, 'values', 'ic_launcher_background.xml'), { force: true });
+}
+
+function hasRedundantAndroidLauncherPngs(): boolean {
+  return REDUNDANT_ANDROID_DENSITIES.some((densityDirName) => {
+    const densityDir = path.join(ANDROID_RES_DIR, densityDirName);
+    if (!fs.existsSync(densityDir)) {
+      return false;
+    }
+    return fs.readdirSync(densityDir).some((entry) => /^ic_launcher.*\.png$/.test(entry));
+  });
+}
+
+function writeAndroidVectorIcons(svgSource: string): void {
+  const pathData = extractEmblemPathData(svgSource);
+
+  fs.mkdirSync(ANDROID_DRAWABLE_DIR, { recursive: true });
+  fs.mkdirSync(ANDROID_MIPMAP_V26_DIR, { recursive: true });
+  fs.mkdirSync(ANDROID_MIPMAP_ANYDPI_DIR, { recursive: true });
+
+  fs.writeFileSync(
+    path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_light.xml'),
+    buildEmblemGradientVectorXml(pathData, ICON_PALETTES.violet.mark),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_dark.xml'),
+    buildEmblemGradientVectorXml(pathData, ICON_PALETTES.yellow.mark),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(ANDROID_DRAWABLE_DIR, 'ic_launcher_emblem_mono.xml'),
+    buildEmblemMonoVectorXml(pathData),
+    'utf8'
+  );
+
+  for (const icon of APP_ICONS) {
+    fs.writeFileSync(
+      path.join(ANDROID_DRAWABLE_DIR, `ic_launcher_bg_${icon}.xml`),
+      buildBackgroundVectorXml(icon),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(ANDROID_MIPMAP_V26_DIR, `ic_launcher_${icon}.xml`),
+      buildAdaptiveIconXml(icon),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(ANDROID_MIPMAP_ANYDPI_DIR, `ic_launcher_${icon}.xml`),
+      buildLegacyLayerListXml(icon),
+      'utf8'
+    );
+  }
+
+  fs.writeFileSync(
+    path.join(ANDROID_MIPMAP_V26_DIR, 'ic_launcher.xml'),
+    buildAdaptiveIconXml(DEFAULT_APP_ICON),
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(ANDROID_MIPMAP_ANYDPI_DIR, 'ic_launcher.xml'),
+    buildLegacyLayerListXml(DEFAULT_APP_ICON),
+    'utf8'
+  );
 }
 
 function areIconsFresh(): boolean {
-  if (!fs.existsSync(FAVICON_PATH)) {
+  if (!fs.existsSync(FAVICON_PATH) || !fs.existsSync(ICON_PALETTES_PATH)) {
     return false;
   }
 
-  const sourceMtime = Math.max(fs.statSync(FAVICON_PATH).mtimeMs, fs.statSync(SCRIPT_PATH).mtimeMs);
+  if (hasRedundantAndroidLauncherPngs()) {
+    return false;
+  }
 
-  return SENTINEL_OUTPUTS.every((outputPath) => {
+  const sourceMtime = Math.max(
+    fs.statSync(FAVICON_PATH).mtimeMs,
+    fs.statSync(ICON_PALETTES_PATH).mtimeMs,
+    fs.statSync(SCRIPT_PATH).mtimeMs
+  );
+
+  const allOutputs = [...DESKTOP_SENTINEL_OUTPUTS, ...ANDROID_VECTOR_OUTPUTS];
+  return allOutputs.every((outputPath) => {
     if (!fs.existsSync(outputPath)) {
       return false;
     }
@@ -165,37 +320,17 @@ export function syncTauriIcons(options?: { force?: boolean; env?: NodeJS.Process
   }
 
   const svgSource = fs.readFileSync(FAVICON_PATH, 'utf8');
-  const defsBlock = extractRequired(svgSource, /<defs>[\s\S]*?<\/defs>/, '<defs> block');
-  const emblemPath = extractRequired(
-    svgSource,
-    /<g\s+transform="[^"]*"[^>]*>\s*(<path\b[\s\S]*?\/>)\s*<\/g>/,
-    'emblem <path>'
-  );
-  const emblemPathOnly = extractRequired(emblemPath, /<path\b[\s\S]*?\/>/, 'emblem <path>');
-  const bgRects = extractBackgroundRects(svgSource);
-  const bgColor = extractBgStopColor(defsBlock);
-
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gratia-tauri-icons-'));
 
   try {
     const defaultSvgPath = path.join(tmpDir, 'favicon.svg');
-    const androidBgPath = path.join(tmpDir, 'android-bg.svg');
-    const androidFgPath = path.join(tmpDir, 'android-fg.svg');
-    const androidMonoPath = path.join(tmpDir, 'android-monochrome.svg');
     const manifestPath = path.join(tmpDir, 'icon-manifest.json');
 
     fs.writeFileSync(defaultSvgPath, svgSource, 'utf8');
-    fs.writeFileSync(androidBgPath, buildAndroidBackgroundSvg(defsBlock, bgRects), 'utf8');
-    fs.writeFileSync(androidFgPath, buildAndroidForegroundSvg(defsBlock, emblemPathOnly), 'utf8');
-    fs.writeFileSync(androidMonoPath, buildAndroidMonochromeSvg(emblemPathOnly), 'utf8');
 
     const manifest = {
       default: 'favicon.svg',
-      bg_color: bgColor,
-      android_bg: 'android-bg.svg',
-      android_fg: 'android-fg.svg',
-      android_fg_scale: 100,
-      android_monochrome: 'android-monochrome.svg',
+      bg_color: ICON_PALETTES[DEFAULT_APP_ICON].bg[1],
     };
     fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 
@@ -220,6 +355,9 @@ export function syncTauriIcons(options?: { force?: boolean; env?: NodeJS.Process
     if (result.status !== 0) {
       process.exit(result.status ?? 1);
     }
+
+    removeRedundantAndroidLauncherPngs();
+    writeAndroidVectorIcons(svgSource);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -40,6 +40,18 @@ export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [appIcon]);
 
+  useEffect(() => {
+    let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!themeMeta) {
+      themeMeta = document.createElement('meta');
+      themeMeta.name = 'theme-color';
+      document.head.appendChild(themeMeta);
+    }
+    themeMeta.content = headerColor;
+
+    window.GratiaAndroid?.setTheme(appIcon, headerColor, mode === 'dark');
+  }, [appIcon, headerColor, mode]);
+
   const colorMode = useMemo(
     () => ({
       toggleColorMode: () => {

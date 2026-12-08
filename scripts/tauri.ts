@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { syncTauriIcons } from './sync-tauri-icons.ts';
+import { syncVersion } from './sync-version.ts';
 
 const home = os.homedir();
 const env: NodeJS.ProcessEnv = { ...process.env };
@@ -66,6 +67,7 @@ if (
   !args.includes('android-studio-script') &&
   !args.includes('icon')
 ) {
+  syncVersion({ env });
   syncTauriIcons({ force: false, env });
 }
 

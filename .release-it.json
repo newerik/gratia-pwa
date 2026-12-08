@@ -15,7 +15,7 @@
     }
   },
   "hooks": {
-    "after:bump": "pnpm build",
+    "after:bump": "pnpm exec tsx scripts/sync-version.ts && pnpm build",
     "after:release": "pnpm upload"
   }
 }
