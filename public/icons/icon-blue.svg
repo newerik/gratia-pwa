@@ -4,17 +4,17 @@
       <rect x="0" y="0" width="400" height="400" rx="92" />
     </clipPath>
     <linearGradient id="bg" x1="15%" y1="10%" x2="85%" y2="95%">
-      <stop offset="0%" stop-color="#124178" />
-      <stop offset="100%" stop-color="#071d3d" />
+      <stop offset="0%" stop-color="#38a6ff" />
+      <stop offset="100%" stop-color="#0d5bbd" />
     </linearGradient>
-    <radialGradient id="glow" cx="72%" cy="24%" r="50%">
-      <stop offset="0%" stop-color="#e8ce84" stop-opacity="0.16" />
+    <radialGradient id="glow" cx="72%" cy="24%" r="52%">
+      <stop offset="0%" stop-color="#e6f7ff" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="mark" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#f0d48a" />
-      <stop offset="50%" stop-color="#cfa652" />
-      <stop offset="100%" stop-color="#b0822d" />
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#fff8e6" />
+      <stop offset="100%" stop-color="#f5e2b0" />
     </linearGradient>
   </defs>
   <g clip-path="url(#clip)">
