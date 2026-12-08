@@ -15,7 +15,10 @@ test('verify dynamic language loading', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Einstellungen' })).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Sprache' })).toBeVisible();
   await expect(page.getByText('Kopfzeilenfarbe')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Rot' })).toBeVisible();
+  await expect(
+    page.getByRole('group', { name: 'Kopfzeilenfarbe' }).getByRole('button', { name: 'Rot' })
+  ).toBeVisible();
+  await expect(page.getByText('App-Symbol')).toBeVisible();
   await expect(page.getByRole('listbox')).toBeHidden();
 
   // Take screenshot
@@ -40,7 +43,10 @@ test.describe('Hungarian device default', () => {
       'Eszköz alapértelmezése'
     );
     await expect(page.getByText('Fejléc színe')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Piros' })).toBeVisible();
+    await expect(
+      page.getByRole('group', { name: 'Fejléc színe' }).getByRole('button', { name: 'Piros' })
+    ).toBeVisible();
+    await expect(page.getByText('Alkalmazás ikon')).toBeVisible();
     expect(localeRequests.some((url) => url.includes('/locales/hu-HU/'))).toBe(false);
 
     // Switch to English, then back to Device default without reloading

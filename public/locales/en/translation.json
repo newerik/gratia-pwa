@@ -4,6 +4,7 @@
     "journal": "Gratitude Journal",
     "prayerList": "Prayer List",
     "settings": "Settings",
+    "about": "About",
     "openDrawer": "Open menu"
   },
   "prayerList": {
@@ -49,6 +50,7 @@
     "language": "Language",
     "deviceDefault": "Device default",
     "headerColor": "Header Color",
+    "appIcon": "App Icon",
     "colors": {
       "red": "Red",
       "orange": "Orange",
@@ -68,5 +70,34 @@
     "newContentAvailable": "New content available, click on reload button to update.",
     "reload": "Reload",
     "close": "Close"
+  },
+  "about": {
+    "subtitle": "Gratitude Journal & Prayer List",
+    "description": "Gratia helps you cultivate daily gratitude and manage your prayer requests in a calm, distraction-free space. It works offline and keeps your data stored locally on your device.",
+    "version": "Version {{version}}",
+    "featuresTitle": "Features",
+    "features": {
+      "journal": {
+        "title": "Gratitude Journal",
+        "description": "Browse entries by calendar date, write with a rich text editor, and rely on automatic local saving."
+      },
+      "prayerList": {
+        "title": "Prayer List",
+        "description": "Add, reorder, edit, and archive prayer requests with a separate view for answered prayers."
+      },
+      "offline": {
+        "title": "Offline-First",
+        "description": "Use the app anytime without an internet connection—all entries stay stored locally on your device."
+      },
+      "customization": {
+        "title": "Customization",
+        "description": "Switch between light and dark modes, choose from 7 header colors, and use the app in multiple languages."
+      }
+    },
+    "creditsTitle": "Credits & Licenses",
+    "credits": {
+      "backgrounds": "Background images are based on <sourceLink>Day & Night Mountain Scene</sourceLink> by <authorLink>TJFREE</authorLink>, licensed under <licenseLink>CC BY-SA 4.0</licenseLink>."
+    },
+    "sourceCode": "View source code on GitHub"
   }
 }

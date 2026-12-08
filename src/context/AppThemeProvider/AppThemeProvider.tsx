@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 import type { PaletteMode } from '@mui/material';
-import { HEADER_COLORS } from '@/types/theme';
+import { DEFAULT_APP_ICON, getAppIconPath, HEADER_COLORS, isAppIconKey } from '@/types/theme';
+import type { AppIconKey } from '@/types/theme';
 import { ThemeContext } from '@/context/ThemeContext';
 
 export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
@@ -17,6 +18,32 @@ export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
     return savedColor || HEADER_COLORS.Violet;
   });
 
+  const [appIcon, setAppIconState] = useState<AppIconKey>(() => {
+    const savedIcon = localStorage.getItem('appIcon');
+    return isAppIconKey(savedIcon) ? savedIcon : DEFAULT_APP_ICON;
+  });
+
+  useEffect(() => {
+    const href = getAppIconPath(appIcon);
+    const existingIcons = Array.from(
+      document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="shortcut icon"]')
+    );
+
+    const primaryIcon = existingIcons[0] ?? document.createElement('link');
+    primaryIcon.rel = 'icon';
+    primaryIcon.type = 'image/svg+xml';
+    primaryIcon.setAttribute('sizes', 'any');
+    primaryIcon.href = href;
+
+    if (!primaryIcon.parentNode) {
+      document.head.appendChild(primaryIcon);
+    }
+
+    for (let i = 1; i < existingIcons.length; i += 1) {
+      existingIcons[i].remove();
+    }
+  }, [appIcon]);
+
   const colorMode = useMemo(
     () => ({
       toggleColorMode: () => {
@@ -30,10 +57,15 @@ export const AppThemeProvider = ({ children }: { children: ReactNode }) => {
         setHeaderColorState(color);
         localStorage.setItem('headerColor', color);
       },
+      setAppIcon: (icon: AppIconKey) => {
+        setAppIconState(icon);
+        localStorage.setItem('appIcon', icon);
+      },
       mode,
       headerColor,
+      appIcon,
     }),
-    [mode, headerColor]
+    [mode, headerColor, appIcon]
   );
 
   const theme = useMemo(

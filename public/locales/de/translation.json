@@ -4,6 +4,7 @@
     "journal": "Dankbarkeitstagebuch",
     "prayerList": "Gebetsliste",
     "settings": "Einstellungen",
+    "about": "Über",
     "openDrawer": "Menü öffnen"
   },
   "prayerList": {
@@ -49,6 +50,7 @@
     "language": "Sprache",
     "deviceDefault": "Gerätestandard",
     "headerColor": "Kopfzeilenfarbe",
+    "appIcon": "App-Symbol",
     "colors": {
       "red": "Rot",
       "orange": "Orange",
@@ -68,5 +70,34 @@
     "newContentAvailable": "Neue Inhalte verfügbar, klicke auf Neu laden, um zu aktualisieren.",
     "reload": "Neu laden",
     "close": "Schließen"
+  },
+  "about": {
+    "subtitle": "Dankbarkeitstagebuch & Gebetsliste",
+    "description": "Gratia hilft dir, tägliche Dankbarkeit zu pflegen und deine Gebetsanliegen in einer ruhigen Umgebung zu verwalten. Die App funktioniert offline und speichert deine Daten lokal auf deinem Gerät.",
+    "version": "Version {{version}}",
+    "featuresTitle": "Funktionen",
+    "features": {
+      "journal": {
+        "title": "Dankbarkeitstagebuch",
+        "description": "Durchsuche Einträge nach Kalenderdatum, schreibe mit einem Rich-Text-Editor und verlasse dich auf automatisches lokales Speichern."
+      },
+      "prayerList": {
+        "title": "Gebetsliste",
+        "description": "Füge Gebetsanliegen hinzu, ordne sie neu, bearbeite und archiviere sie mit einer separaten Ansicht für erhörte Gebete."
+      },
+      "offline": {
+        "title": "Offline-fähig",
+        "description": "Nutze die App jederzeit ohne Internetverbindung—alle Einträge bleiben lokal auf deinem Gerät gespeichert."
+      },
+      "customization": {
+        "title": "Anpassung",
+        "description": "Wechsle zwischen hellem und dunklem Modus, wähle aus 7 Kopfzeilenfarben und nutze die App in mehreren Sprachen."
+      }
+    },
+    "creditsTitle": "Danksagungen & Lizenzen",
+    "credits": {
+      "backgrounds": "Die Hintergrundbilder basieren auf <sourceLink>Day & Night Mountain Scene</sourceLink> von <authorLink>TJFREE</authorLink>, lizenziert unter <licenseLink>CC BY-SA 4.0</licenseLink>."
+    },
+    "sourceCode": "Quellcode auf GitHub ansehen"
   }
 }

@@ -4,6 +4,7 @@
     "journal": "Journal de gratitude",
     "prayerList": "Liste de prière",
     "settings": "Paramètres",
+    "about": "À propos",
     "openDrawer": "Ouvrir le menu"
   },
   "prayerList": {
@@ -49,6 +50,7 @@
     "language": "Langue",
     "deviceDefault": "Par défaut de l'appareil",
     "headerColor": "Couleur de l'en-tête",
+    "appIcon": "Icône de l'application",
     "colors": {
       "red": "Rouge",
       "orange": "Orange",
@@ -68,5 +70,34 @@
     "newContentAvailable": "Nouveau contenu disponible, cliquez sur le bouton recharger pour mettre à jour.",
     "reload": "Recharger",
     "close": "Fermer"
+  },
+  "about": {
+    "subtitle": "Journal de gratitude et liste de prière",
+    "description": "Gratia vous aide à cultiver la gratitude au quotidien et à gérer vos demandes de prière dans un espace calme et épuré. L'application fonctionne hors ligne et conserve vos données localement sur votre appareil.",
+    "version": "Version {{version}}",
+    "featuresTitle": "Fonctionnalités",
+    "features": {
+      "journal": {
+        "title": "Journal de gratitude",
+        "description": "Parcourez vos entrées via le calendrier, écrivez avec un éditeur de texte enrichi et profitez de la sauvegarde locale automatique."
+      },
+      "prayerList": {
+        "title": "Liste de prière",
+        "description": "Ajoutez, réorganisez, modifiez et archivez vos demandes de prière avec une vue dédiée aux éléments archivés."
+      },
+      "offline": {
+        "title": "Hors ligne d'abord",
+        "description": "Utilisez l'application à tout moment sans connexion Internet—toutes vos données restent stockées localement sur votre appareil."
+      },
+      "customization": {
+        "title": "Personnalisation",
+        "description": "Basculez entre le mode clair et sombre, choisissez parmi 7 couleurs d'en-tête et utilisez l'application en plusieurs langues."
+      }
+    },
+    "creditsTitle": "Crédits et licences",
+    "credits": {
+      "backgrounds": "Les images d'arrière-plan sont basées sur <sourceLink>Day & Night Mountain Scene</sourceLink> par <authorLink>TJFREE</authorLink>, sous licence <licenseLink>CC BY-SA 4.0</licenseLink>."
+    },
+    "sourceCode": "Voir le code source sur GitHub"
   }
 }

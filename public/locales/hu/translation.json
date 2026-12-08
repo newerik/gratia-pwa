@@ -4,6 +4,7 @@
     "journal": "Hála napló",
     "prayerList": "Imalista",
     "settings": "Beállítások",
+    "about": "Névjegy",
     "openDrawer": "Menü megnyitása"
   },
   "prayerList": {
@@ -49,6 +50,7 @@
     "language": "Nyelv",
     "deviceDefault": "Eszköz alapértelmezése",
     "headerColor": "Fejléc színe",
+    "appIcon": "Alkalmazás ikon",
     "colors": {
       "red": "Piros",
       "orange": "Narancs",
@@ -68,5 +70,34 @@
     "newContentAvailable": "Új tartalom érhető el, kattints az újratöltés gombra a frissítéshez.",
     "reload": "Újratöltés",
     "close": "Bezárás"
+  },
+  "about": {
+    "subtitle": "Hála napló és imalista",
+    "description": "A Gratia segít a mindennapi hála gyakorlásában és az imakérések rendszerezésében egy nyugodt, zavartalan felületen. Offline is működik, és az adataidat helyben tárolja az eszközödön.",
+    "version": "Verzió: {{version}}",
+    "featuresTitle": "Funkciók",
+    "features": {
+      "journal": {
+        "title": "Hála napló",
+        "description": "Böngéssz a bejegyzések között naptár segítségével, írj formázott szöveget, és élvezd az automatikus helyi mentést."
+      },
+      "prayerList": {
+        "title": "Imalista",
+        "description": "Adj hozzá, rendezz át, szerkessz és archiválj imakéréseket, külön nézettel a meghallgatott imákhoz."
+      },
+      "offline": {
+        "title": "Offline működés",
+        "description": "Használd az alkalmazást internetkapcsolat nélkül is—minden adatod helyben, az eszközödön marad."
+      },
+      "customization": {
+        "title": "Testreszabás",
+        "description": "Válts világos és sötét mód között, válassz a 7 fejlécszín közül, és használd több nyelven az alkalmazást."
+      }
+    },
+    "creditsTitle": "Készítők és licencek",
+    "credits": {
+      "backgrounds": "A háttérképek a <sourceLink>Day & Night Mountain Scene</sourceLink> (<authorLink>TJFREE</authorLink>) művén alapulnak, <licenseLink>CC BY-SA 4.0</licenseLink> licenc alatt."
+    },
+    "sourceCode": "Forráskód megtekintése a GitHubon"
   }
 }

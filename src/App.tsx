@@ -8,6 +8,7 @@ import './App.css';
 const GratitudeJournal = lazy(() => import('./pages/GratitudeJournal'));
 const PrayerList = lazy(() => import('./pages/PrayerList'));
 const Settings = lazy(() => import('./pages/Settings'));
+const About = lazy(() => import('./pages/About'));
 
 const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
@@ -20,6 +21,7 @@ function App() {
             <Route index element={<GratitudeJournal />} />
             <Route path="prayer-list" element={<PrayerList />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="about" element={<About />} />
           </Route>
         </Routes>
         {!isTauri && <PWABadge />}

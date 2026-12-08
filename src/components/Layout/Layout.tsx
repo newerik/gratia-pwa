@@ -17,6 +17,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import EditCalendarIcon from '@mui/icons-material/EditCalendar';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import SettingsIcon from '@mui/icons-material/Settings';
+import InfoIcon from '@mui/icons-material/Info';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -42,6 +43,7 @@ const Layout = () => {
     { text: t('menu.journal'), icon: <EditCalendarIcon />, path: '/' },
     { text: t('menu.prayerList'), icon: <VolunteerActivismIcon />, path: '/prayer-list' },
     { text: t('menu.settings'), icon: <SettingsIcon />, path: '/settings' },
+    { text: t('menu.about'), icon: <InfoIcon />, path: '/about' },
   ];
 
   // Simple title logic
@@ -58,6 +60,8 @@ const Layout = () => {
         {menuItems.map((item) => (
           <ListItem key={item.text} disablePadding>
             <ListItemButton
+              selected={location.pathname === item.path}
+              aria-current={location.pathname === item.path ? 'page' : undefined}
               onClick={() => {
                 navigate(item.path);
                 setMobileOpen(false);
