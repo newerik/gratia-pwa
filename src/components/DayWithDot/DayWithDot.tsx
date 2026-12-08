@@ -25,7 +25,7 @@ const DayWithDot = (props: DayWithDotProps) => {
           top: 'auto',
           left: '50%',
           right: 'auto',
-          backgroundColor: other.selected ? '#fff' : 'primary.main',
+          backgroundColor: other.selected ? 'primary.contrastText' : 'primary.main',
           minWidth: 6,
           width: 6,
           height: 6,
@@ -50,7 +50,7 @@ const DayWithDot = (props: DayWithDotProps) => {
           ...(other.today && {
             border: (theme: Theme) =>
               `2px solid ${
-                other.selected ? theme.palette.text.primary : theme.palette.primary.main
+                other.selected ? theme.palette.primary.contrastText : theme.palette.primary.main
               } !important`,
           }),
         }}

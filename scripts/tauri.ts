@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { syncTauriIcons } from './sync-tauri-icons.ts';
 
 const home = os.homedir();
 const env: NodeJS.ProcessEnv = { ...process.env };
@@ -60,6 +61,14 @@ const mergedPath = [...extraBins, ...currentPathEntries.filter((p) => !extraBins
 env.PATH = mergedPath.join(path.delimiter);
 
 const args = process.argv.slice(2);
+if (
+  (args.includes('dev') || args.includes('build')) &&
+  !args.includes('android-studio-script') &&
+  !args.includes('icon')
+) {
+  syncTauriIcons({ force: false, env });
+}
+
 const tauriBin = path.resolve(
   import.meta.dirname!,
   '../node_modules/.bin',

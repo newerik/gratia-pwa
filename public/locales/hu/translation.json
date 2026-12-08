@@ -44,7 +44,9 @@
     "back": "Vissza",
     "cancel": "Mégse",
     "save": "Mentés",
-    "create": "Létrehozás"
+    "create": "Létrehozás",
+    "done": "Kész",
+    "dismiss": "Bezárás"
   },
   "editor": {
     "undo": "Visszavonás",
@@ -66,7 +68,30 @@
   "journal": {
     "noEntries": "Miért vagy ma hálás?",
     "editHint": "Kattints a szövegre a napló szerkesztéséhez.",
-    "calendarHelp": "Válassz egy dátumot a bejegyzések megtekintéséhez vagy szerkesztéséhez."
+    "calendarHelp": "Válassz egy dátumot a bejegyzések megtekintéséhez vagy szerkesztéséhez.",
+    "viewMode": "Napló nézet",
+    "calendarView": "Naptár",
+    "timelineView": "Idővonal",
+    "previousDay": "Előző nap",
+    "nextDay": "Következő nap",
+    "saved": "Mentve",
+    "expandCalendar": "Teljes naptár megjelenítése",
+    "collapseCalendar": "Heti nézet megjelenítése",
+    "searchPlaceholder": "Keresés a naplóbejegyzésekben...",
+    "noSearchResults": "Nincs a keresésnek megfelelő bejegyzés.",
+    "noTimelineEntries": "Még nincsenek naplóbejegyzések. Kezdj el írni a Naptár nézetben.",
+    "promptTitle": "Kell egy kis ihlet?",
+    "prompts": [
+      "Egy apró pillanat ma, ami mosolyt csalt az arcodra",
+      "Valaki, aki mostanában bátorított vagy segített neked",
+      "Egy csendes áldás, amely mellett majdnem elsiklottál",
+      "Valami a természetben vagy a környezetedben, amit nagyra értékelsz",
+      "Egy nehézség, amely valami értékesre tanított",
+      "Egy meghallgatott ima vagy békés pillanat erről a hétről"
+    ],
+    "archivedPrayersNotice": "{{count}} ima archiválva ezen a napon",
+    "archivedPrayersNotice_plural": "{{count}} ima archiválva ezen a napon",
+    "addToJournal": "Hozzáadás a naplóhoz"
   },
   "settings": {
     "language": "Nyelv",

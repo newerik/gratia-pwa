@@ -44,7 +44,9 @@
     "back": "Retour",
     "cancel": "Annuler",
     "save": "Enregistrer",
-    "create": "Créer"
+    "create": "Créer",
+    "done": "Terminé",
+    "dismiss": "Fermer"
   },
   "editor": {
     "undo": "Annuler",
@@ -66,7 +68,30 @@
   "journal": {
     "noEntries": "De quoi êtes-vous reconnaissant aujourd'hui ?",
     "editHint": "Cliquez sur le texte pour modifier votre journal.",
-    "calendarHelp": "Sélectionnez une date pour afficher ou modifier les entrées."
+    "calendarHelp": "Sélectionnez une date pour afficher ou modifier les entrées.",
+    "viewMode": "Vue du journal",
+    "calendarView": "Calendrier",
+    "timelineView": "Chronologie",
+    "previousDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "saved": "Enregistré",
+    "expandCalendar": "Afficher le calendrier complet",
+    "collapseCalendar": "Afficher la semaine",
+    "searchPlaceholder": "Rechercher dans le journal...",
+    "noSearchResults": "Aucune entrée ne correspond à votre recherche.",
+    "noTimelineEntries": "Aucune entrée pour le moment. Commencez à écrire dans la vue Calendrier.",
+    "promptTitle": "Besoin d'inspiration ?",
+    "prompts": [
+      "Un petit moment aujourd'hui qui vous a fait sourire",
+      "Quelqu'un qui vous a encouragé ou aidé récemment",
+      "Une bénédiction discrète que vous avez failli manquer",
+      "Quelque chose dans la nature ou votre entourage que vous appréciez",
+      "Une épreuve qui vous a appris quelque chose de précieux",
+      "Une prière exaucée ou un moment de paix cette semaine"
+    ],
+    "archivedPrayersNotice": "{{count}} prière archivée ce jour-là",
+    "archivedPrayersNotice_plural": "{{count}} prières archivées ce jour-là",
+    "addToJournal": "Ajouter au journal"
   },
   "settings": {
     "language": "Langue",

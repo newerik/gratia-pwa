@@ -1,7 +1,7 @@
 {
   "name": "gratia-pwa",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,9 +15,12 @@
     "preview": "vite preview",
     "prepare": "husky",
     "tauri": "tsx scripts/tauri.ts",
+    "tauri:icons": "tsx scripts/sync-tauri-icons.ts",
     "tauri:android:dev": "tsx scripts/tauri.ts android dev",
     "tauri:android:build": "tsx scripts/tauri.ts android build",
-    "tauri:android:apk": "tsx scripts/tauri.ts android build --apk --target aarch64"
+    "tauri:android:apk": "tsx scripts/tauri.ts android build --apk --target aarch64",
+    "tauri:android:install": "tsx scripts/android-deploy.ts",
+    "tauri:android:deploy": "pnpm tauri:android:apk && pnpm tauri:android:install"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

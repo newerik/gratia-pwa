@@ -1,10 +1,13 @@
-export const isContentEmpty = (html: string | null): boolean => {
-  if (!html) return true;
-  // Basic HTML tag stripping and entity cleaning
-  const plainText = html
-    .replace(/<[^>]*>/g, '')
+export const htmlToPlainText = (html: string | null): string => {
+  if (!html) return '';
+  return html
+    .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&zwnj;/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
-  return plainText === '';
+};
+
+export const isContentEmpty = (html: string | null): boolean => {
+  return htmlToPlainText(html) === '';
 };

@@ -183,7 +183,15 @@ const PrayerList = () => {
     if (!target) return;
 
     setItems(
-      items.map((item) => (item.id === id ? { ...item, isArchived: !item.isArchived } : item))
+      items.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              isArchived: !item.isArchived,
+              archivedAt: !item.isArchived ? Date.now() : undefined,
+            }
+          : item
+      )
     );
     setUndoAction({
       type: target.isArchived ? 'restore' : 'archive',
@@ -324,7 +332,11 @@ const PrayerList = () => {
       setItems((prev) =>
         prev.map((item) =>
           item.id === undoAction.item.id
-            ? { ...item, isArchived: undoAction.item.isArchived }
+            ? {
+                ...item,
+                isArchived: undoAction.item.isArchived,
+                archivedAt: undoAction.item.archivedAt,
+              }
             : item
         )
       );

@@ -13,6 +13,7 @@ export interface PrayerItem {
   id: string;
   text: string;
   isArchived: boolean;
+  archivedAt?: number;
   order: number;
   createdAt: number;
   listId: string;

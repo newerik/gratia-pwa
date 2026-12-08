@@ -44,7 +44,9 @@
     "back": "Zurück",
     "cancel": "Abbrechen",
     "save": "Speichern",
-    "create": "Erstellen"
+    "create": "Erstellen",
+    "done": "Fertig",
+    "dismiss": "Schließen"
   },
   "editor": {
     "undo": "Rückgängig",
@@ -66,7 +68,30 @@
   "journal": {
     "noEntries": "Wofür bist du heute dankbar?",
     "editHint": "Klicke auf den Text, um dein Tagebuch zu bearbeiten.",
-    "calendarHelp": "Wähle ein Datum aus, um Einträge anzuzeigen oder zu bearbeiten."
+    "calendarHelp": "Wähle ein Datum aus, um Einträge anzuzeigen oder zu bearbeiten.",
+    "viewMode": "Tagebuchansicht",
+    "calendarView": "Kalender",
+    "timelineView": "Zeitleiste",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "saved": "Gespeichert",
+    "expandCalendar": "Ganzen Kalender anzeigen",
+    "collapseCalendar": "Wochenansicht anzeigen",
+    "searchPlaceholder": "Tagebucheinträge durchsuchen...",
+    "noSearchResults": "Keine Einträge passen zu deiner Suche.",
+    "noTimelineEntries": "Noch keine Einträge. Beginne in der Kalenderansicht zu schreiben.",
+    "promptTitle": "Brauchst du Inspiration?",
+    "prompts": [
+      "Ein kleiner Moment heute, der dich zum Lächeln gebracht hat",
+      "Jemand, der dich vor Kurzem ermutigt oder dir geholfen hat",
+      "Ein stiller Segen, den du fast übersehen hättest",
+      "Etwas in der Natur oder deiner Umgebung, das du schätzt",
+      "Eine Herausforderung, die dir etwas Wertvolles beigebracht hat",
+      "Ein erhörtes Gebet oder ein friedlicher Moment aus dieser Woche"
+    ],
+    "archivedPrayersNotice": "{{count}} Gebet an diesem Tag archiviert",
+    "archivedPrayersNotice_plural": "{{count}} Gebete an diesem Tag archiviert",
+    "addToJournal": "Zum Tagebuch hinzufügen"
   },
   "settings": {
     "language": "Sprache",

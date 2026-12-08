@@ -44,7 +44,9 @@
     "back": "Back",
     "cancel": "Cancel",
     "save": "Save",
-    "create": "Create"
+    "create": "Create",
+    "done": "Done",
+    "dismiss": "Dismiss"
   },
   "editor": {
     "undo": "Undo",
@@ -64,9 +66,32 @@
     "moreOptions": "More options"
   },
   "journal": {
-    "noEntries": "What you are grateful for today?",
+    "noEntries": "What are you grateful for today?",
     "editHint": "Click on the text to edit your journal.",
-    "calendarHelp": "Select a date to view or edit entries."
+    "calendarHelp": "Select a date to view or edit entries.",
+    "viewMode": "Journal view",
+    "calendarView": "Calendar",
+    "timelineView": "Timeline",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "saved": "Saved",
+    "expandCalendar": "Show full calendar",
+    "collapseCalendar": "Show week view",
+    "searchPlaceholder": "Search journal entries...",
+    "noSearchResults": "No entries match your search.",
+    "noTimelineEntries": "No journal entries yet. Start writing in the Calendar view.",
+    "promptTitle": "Need inspiration?",
+    "prompts": [
+      "A small moment today that made you smile",
+      "Someone who encouraged or helped you recently",
+      "A quiet blessing you almost overlooked",
+      "Something in nature or your surroundings you appreciate",
+      "A challenge that taught you something valuable",
+      "An answered prayer or peaceful moment from this week"
+    ],
+    "archivedPrayersNotice": "{{count}} prayer archived on this day",
+    "archivedPrayersNotice_plural": "{{count}} prayers archived on this day",
+    "addToJournal": "Add to journal"
   },
   "settings": {
     "language": "Language",

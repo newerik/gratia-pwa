@@ -104,6 +104,12 @@ You can also run and package Gratia as a native Android app with Tauri v2 while 
   pnpm tauri:android:build
   ```
 
+- **Build & deploy APK to your phone over Wi-Fi (reads `ANDROID_ADB_TARGET` from `.env`):**
+
+  ```bash
+  pnpm tauri:android:deploy
+  ```
+
 - **Standard web PWA build & deploy:**
 
   ```bash

@@ -4,3 +4,5 @@
 /tauri.build.gradle.kts
 /proguard-tauri.pro
 /tauri.properties
+/src/main/res/mipmap-*/ic_launcher*.png
+/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
