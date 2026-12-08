@@ -6,7 +6,8 @@
   },
   "github": {
     "release": true,
-    "releaseName": "v${version}"
+    "releaseName": "v${version}",
+    "assets": ["dist-android/Gratia-v${version}.apk"]
   },
   "plugins": {
     "@release-it/conventional-changelog": {
@@ -15,7 +16,7 @@
     }
   },
   "hooks": {
-    "after:bump": "pnpm exec tsx scripts/sync-version.ts && pnpm build",
+    "after:bump": "pnpm exec tsx scripts/sync-version.ts && pnpm tauri:android:apk && pnpm build",
     "after:release": "pnpm upload"
   }
 }
