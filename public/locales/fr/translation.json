@@ -19,7 +19,21 @@
     "undo": "Annuler",
     "placeholder": "Ajouter une nouvelle prière...",
     "emptyActive": "Votre liste de prière est vide.",
-    "emptyArchived": "Aucun élément archivé."
+    "emptyArchived": "Aucun élément archivé.",
+    "defaultListName": "Général",
+    "allLists": "Toutes",
+    "lists": "Listes de prière",
+    "newList": "Nouvelle liste",
+    "editList": "Modifier la liste",
+    "deleteList": "Supprimer la liste",
+    "manageList": "Options de la liste",
+    "listName": "Nom de la liste",
+    "listNamePlaceholder": "ex. Famille, Église, Travail...",
+    "listColor": "Couleur",
+    "defaultColor": "Par défaut",
+    "moveToList": "Déplacer vers une liste",
+    "itemMoved": "Déplacé vers {{list}}",
+    "listDeleted": "Liste supprimée"
   },
   "common": {
     "loading": "Chargement...",
@@ -27,7 +41,10 @@
     "today": "Aujourd'hui",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "back": "Retour"
+    "back": "Retour",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "create": "Créer"
   },
   "editor": {
     "undo": "Annuler",

@@ -19,7 +19,21 @@
     "undo": "Rückgängig",
     "placeholder": "Neues Gebet hinzufügen...",
     "emptyActive": "Deine Gebetsliste ist leer.",
-    "emptyArchived": "Keine archivierten Elemente."
+    "emptyArchived": "Keine archivierten Elemente.",
+    "defaultListName": "Allgemein",
+    "allLists": "Alle",
+    "lists": "Gebetslisten",
+    "newList": "Neue Liste",
+    "editList": "Liste bearbeiten",
+    "deleteList": "Liste löschen",
+    "manageList": "Listenoptionen",
+    "listName": "Listenname",
+    "listNamePlaceholder": "z. B. Familie, Gemeinde, Arbeit...",
+    "listColor": "Farbe",
+    "defaultColor": "Standard",
+    "moveToList": "In Liste verschieben",
+    "itemMoved": "Verschoben nach {{list}}",
+    "listDeleted": "Liste gelöscht"
   },
   "common": {
     "loading": "Laden...",
@@ -27,7 +41,10 @@
     "today": "Heute",
     "edit": "Bearbeiten",
     "delete": "Löschen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "create": "Erstellen"
   },
   "editor": {
     "undo": "Rückgängig",

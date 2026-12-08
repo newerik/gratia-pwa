@@ -19,7 +19,21 @@
     "undo": "Undo",
     "placeholder": "Add a new prayer item...",
     "emptyActive": "Your prayer list is empty.",
-    "emptyArchived": "No archived items."
+    "emptyArchived": "No archived items.",
+    "defaultListName": "General",
+    "allLists": "All",
+    "lists": "Prayer lists",
+    "newList": "New list",
+    "editList": "Edit list",
+    "deleteList": "Delete list",
+    "manageList": "List options",
+    "listName": "List name",
+    "listNamePlaceholder": "e.g. Family, Church, Work...",
+    "listColor": "Color",
+    "defaultColor": "Default",
+    "moveToList": "Move to list",
+    "itemMoved": "Moved to {{list}}",
+    "listDeleted": "List deleted"
   },
   "common": {
     "loading": "Loading...",
@@ -27,7 +41,10 @@
     "today": "Today",
     "edit": "Edit",
     "delete": "Delete",
-    "back": "Back"
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create"
   },
   "editor": {
     "undo": "Undo",

@@ -19,7 +19,21 @@
     "undo": "Visszavonás",
     "placeholder": "Új imatéma hozzáadása...",
     "emptyActive": "Az imalistád üres.",
-    "emptyArchived": "Nincsenek archivált elemek."
+    "emptyArchived": "Nincsenek archivált elemek.",
+    "defaultListName": "Általános",
+    "allLists": "Összes",
+    "lists": "Imalisták",
+    "newList": "Új lista",
+    "editList": "Lista szerkesztése",
+    "deleteList": "Lista törlése",
+    "manageList": "Lista beállításai",
+    "listName": "Lista neve",
+    "listNamePlaceholder": "pl. Család, Gyülekezet, Munka...",
+    "listColor": "Szín",
+    "defaultColor": "Alapértelmezett",
+    "moveToList": "Áthelyezés listába",
+    "itemMoved": "Áthelyezve ide: {{list}}",
+    "listDeleted": "Lista törölve"
   },
   "common": {
     "loading": "Betöltés...",
@@ -27,7 +41,10 @@
     "today": "Ma",
     "edit": "Szerkesztés",
     "delete": "Törlés",
-    "back": "Vissza"
+    "back": "Vissza",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "create": "Létrehozás"
   },
   "editor": {
     "undo": "Visszavonás",
