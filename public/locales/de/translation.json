@@ -9,9 +9,14 @@
   },
   "prayerList": {
     "addItem": "Element hinzufügen",
-    "archivedItems": "Archivierte Elemente",
-    "showArchived": "Archivierte Elemente anzeigen",
-    "hideArchived": "Archivierte Elemente ausblenden",
+    "activeTab": "Aktiv",
+    "archivedTab": "Archiviert",
+    "archiveItem": "Gebet archivieren",
+    "restoreItem": "Gebet wiederherstellen",
+    "itemArchived": "Gebet archiviert",
+    "itemRestored": "Gebet wiederhergestellt",
+    "itemDeleted": "Gebet gelöscht",
+    "undo": "Rückgängig",
     "placeholder": "Neues Gebet hinzufügen...",
     "emptyActive": "Deine Gebetsliste ist leer.",
     "emptyArchived": "Keine archivierten Elemente."

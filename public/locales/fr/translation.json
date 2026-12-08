@@ -9,9 +9,14 @@
   },
   "prayerList": {
     "addItem": "Ajouter un élément",
-    "archivedItems": "Éléments archivés",
-    "showArchived": "Afficher les éléments archivés",
-    "hideArchived": "Masquer les éléments archivés",
+    "activeTab": "Actives",
+    "archivedTab": "Archivées",
+    "archiveItem": "Archiver la prière",
+    "restoreItem": "Restaurer la prière",
+    "itemArchived": "Prière archivée",
+    "itemRestored": "Prière restaurée",
+    "itemDeleted": "Prière supprimée",
+    "undo": "Annuler",
     "placeholder": "Ajouter une nouvelle prière...",
     "emptyActive": "Votre liste de prière est vide.",
     "emptyArchived": "Aucun élément archivé."

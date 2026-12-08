@@ -9,9 +9,14 @@
   },
   "prayerList": {
     "addItem": "Add item",
-    "archivedItems": "Archived Items",
-    "showArchived": "Show archived items",
-    "hideArchived": "Hide archived items",
+    "activeTab": "Active",
+    "archivedTab": "Archived",
+    "archiveItem": "Archive prayer",
+    "restoreItem": "Restore prayer",
+    "itemArchived": "Prayer archived",
+    "itemRestored": "Prayer restored",
+    "itemDeleted": "Prayer deleted",
+    "undo": "Undo",
     "placeholder": "Add a new prayer item...",
     "emptyActive": "Your prayer list is empty.",
     "emptyArchived": "No archived items."
