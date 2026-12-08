@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.tasks.Copy
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -14,9 +15,26 @@ val tauriProperties = Properties().apply {
     }
 }
 
+val keystoreProperties = Properties().apply {
+    val propFile = file("../keystore.properties")
+    if (propFile.exists()) {
+        propFile.inputStream().use { load(it) }
+    }
+}
+
 android {
     compileSdk = 37
     namespace = "app.gratia.journal"
+    signingConfigs {
+        if (keystoreProperties.isNotEmpty()) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
         applicationId = "app.gratia.journal"
@@ -40,6 +58,9 @@ android {
             }
         }
         getByName("release") {
+            if (keystoreProperties.isNotEmpty()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
                enable = true
             }
@@ -82,3 +103,24 @@ dependencies {
 }
 
 apply(from = file("tauri.build.gradle.kts"))
+
+val appVersionName: String = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+
+val copyNamedReleaseApkToDist = tasks.register<Copy>("copyNamedReleaseApkToDist") {
+    from(layout.buildDirectory.file("outputs/apk/universal/release/app-universal-release.apk"))
+    into(layout.projectDirectory.dir("../../../../dist-android"))
+    rename("app-universal-release\\.apk", "Gratia-v$appVersionName.apk")
+}
+
+val copyNamedDebugApkToDist = tasks.register<Copy>("copyNamedDebugApkToDist") {
+    from(layout.buildDirectory.file("outputs/apk/universal/debug/app-universal-debug.apk"))
+    into(layout.projectDirectory.dir("../../../../dist-android"))
+    rename("app-universal-debug\\.apk", "Gratia-v$appVersionName-debug.apk")
+}
+
+tasks.configureEach {
+    when (name) {
+        "assembleUniversalRelease" -> finalizedBy(copyNamedReleaseApkToDist)
+        "assembleUniversalDebug" -> finalizedBy(copyNamedDebugApkToDist)
+    }
+}

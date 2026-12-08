@@ -92,7 +92,13 @@ You can also run and package Gratia as a native Android app with Tauri v2 while 
   pnpm tauri:android:dev
   ```
 
-- **Build Android APK / AAB:**
+- **Build signed Android release APK (outputs `dist-android/Gratia-v<version>.apk`):**
+
+  ```bash
+  pnpm tauri:android:apk
+  ```
+
+- **Build all Android targets (APK + AAB):**
 
   ```bash
   pnpm tauri:android:build
