@@ -81,3 +81,32 @@ This application is installed as a Progressive Web App (PWA):
 - **Installable:** Add to home screen on mobile and desktop.
 - **Offline Capable:** Service workers cache assets and data for offline access.
 - **Auto-Update:** Notifies users when a new version is available.
+
+## 🤖 Android App (Tauri v2)
+
+You can also run and package Gratia as a native Android app with Tauri v2 while keeping the web PWA build intact:
+
+- **Run in development (emulator or USB device):**
+
+  ```bash
+  pnpm tauri:android:dev
+  ```
+
+- **Build signed Android release APK (outputs `dist-android/Gratia-v<version>.apk`):**
+
+  ```bash
+  pnpm tauri:android:apk
+  ```
+
+- **Build all Android targets (APK + AAB):**
+
+  ```bash
+  pnpm tauri:android:build
+  ```
+
+- **Standard web PWA build & deploy:**
+
+  ```bash
+  pnpm build
+  pnpm build:upload
+  ```

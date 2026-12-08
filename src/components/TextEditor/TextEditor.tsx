@@ -202,7 +202,7 @@ const TextEditor = ({ content, onChange, theme }: TextEditorProps) => {
                 onClick={handleEmojiClick}
                 className="rsw-btn"
                 sx={{ width: '32px', height: '32px', padding: 0 }}
-                title="Emoji"
+                title={t('editor.emoji')}
               >
                 <SentimentSatisfiedAlt fontSize="small" />
               </IconButton>
@@ -215,7 +215,7 @@ const TextEditor = ({ content, onChange, theme }: TextEditorProps) => {
                 onClick={handleEmojiClick}
                 className="rsw-btn"
                 sx={{ width: '32px', height: '32px', padding: 0 }}
-                title="Emoji"
+                title={t('editor.emoji')}
               >
                 <SentimentSatisfiedAlt fontSize="small" />
               </IconButton>
@@ -223,6 +223,8 @@ const TextEditor = ({ content, onChange, theme }: TextEditorProps) => {
                 onClick={handleMenuClick}
                 className="rsw-btn"
                 sx={{ width: '32px', height: '32px', padding: 0 }}
+                title={t('editor.moreOptions')}
+                aria-label={t('editor.moreOptions')}
               >
                 <MoreVert fontSize="small" />
               </IconButton>

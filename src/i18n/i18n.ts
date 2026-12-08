@@ -8,6 +8,9 @@ i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    supportedLngs: ['en', 'hu', 'de', 'fr'],
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly',
     fallbackLng: 'en',
     detection: {
       order: ['localStorage', 'navigator'],
@@ -18,6 +21,9 @@ i18n
     },
     backend: {
       loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json`,
+      requestOptions: {
+        cache: 'no-cache',
+      },
     },
   });
 

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Typography, Box, FormControl, InputLabel, Select, MenuItem, Button } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { useTranslation } from 'react-i18next';
@@ -9,14 +10,16 @@ const Settings = () => {
   const { headerColor, setAppHeaderColor } = useAppTheme();
 
   // Determine current selection: if localStorage has a value, use it; otherwise 'system'
-  const currentSelection = localStorage.getItem('i18nextLng') || 'system';
+  const [currentSelection, setCurrentSelection] = useState(
+    () => localStorage.getItem('i18nextLng') || 'system'
+  );
 
   const handleLanguageChange = (event: SelectChangeEvent) => {
     const value = event.target.value;
+    setCurrentSelection(value);
     if (value === 'system') {
       localStorage.removeItem('i18nextLng');
-      // Reload to re-detect from navigator
-      window.location.reload();
+      i18n.changeLanguage();
     } else {
       localStorage.setItem('i18nextLng', value);
       i18n.changeLanguage(value);
@@ -28,19 +31,19 @@ const Settings = () => {
   };
 
   return (
-    <Box p={2} display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 3 }}>
       <Typography variant="h4">{t('menu.settings')}</Typography>
 
       {/* Language */}
       <FormControl fullWidth>
-        <InputLabel id="language-select-label">Language</InputLabel>
+        <InputLabel id="language-select-label">{t('settings.language')}</InputLabel>
         <Select
           labelId="language-select-label"
           value={currentSelection}
-          label="Language"
+          label={t('settings.language')}
           onChange={handleLanguageChange}
         >
-          <MenuItem value="system">Device default</MenuItem>
+          <MenuItem value="system">{t('settings.deviceDefault')}</MenuItem>
           <MenuItem value="en">English</MenuItem>
           <MenuItem value="hu">Magyar</MenuItem>
           <MenuItem value="de">Deutsch</MenuItem>
@@ -51,9 +54,9 @@ const Settings = () => {
       {/* Header Color */}
       <Box>
         <Typography variant="subtitle1" gutterBottom>
-          Header Color
+          {t('settings.headerColor')}
         </Typography>
-        <Box display="flex" flexWrap="wrap" gap={1}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           {Object.entries(HEADER_COLORS).map(([name, color]) => (
             <Button
               key={name}
@@ -82,7 +85,7 @@ const Settings = () => {
                   border: '1px solid rgba(0,0,0,0.1)',
                 }}
               />
-              <Typography>{name}</Typography>
+              <Typography>{t(`settings.colors.${name.toLowerCase()}`)}</Typography>
             </Button>
           ))}
         </Box>

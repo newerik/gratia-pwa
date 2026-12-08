@@ -9,6 +9,8 @@ const GratitudeJournal = lazy(() => import('./pages/GratitudeJournal'));
 const PrayerList = lazy(() => import('./pages/PrayerList'));
 const Settings = lazy(() => import('./pages/Settings'));
 
+const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
@@ -20,8 +22,8 @@ function App() {
             <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>
+        {!isTauri && <PWABadge />}
       </Suspense>
-      <PWABadge />
     </BrowserRouter>
   );
 }

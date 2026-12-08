@@ -3,7 +3,8 @@
   "menu": {
     "journal": "Journal de gratitude",
     "prayerList": "Liste de prière",
-    "settings": "Paramètres"
+    "settings": "Paramètres",
+    "openDrawer": "Ouvrir le menu"
   },
   "prayerList": {
     "addItem": "Ajouter un élément",
@@ -18,7 +19,9 @@
     "loading": "Chargement...",
     "error": "Erreur",
     "today": "Aujourd'hui",
-    "edit": "Modifier"
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "back": "Retour"
   },
   "editor": {
     "undo": "Annuler",
@@ -33,11 +36,37 @@
     "numberedList": "Liste numérotée",
     "outdent": "Diminuer le retrait",
     "indent": "Augmenter le retrait",
-    "clearFormatting": "Effacer la mise en forme"
+    "clearFormatting": "Effacer la mise en forme",
+    "emoji": "Émoji",
+    "moreOptions": "Plus d'options"
   },
   "journal": {
     "noEntries": "De quoi êtes-vous reconnaissant aujourd'hui ?",
     "editHint": "Cliquez sur le texte pour modifier votre journal.",
     "calendarHelp": "Sélectionnez une date pour afficher ou modifier les entrées."
+  },
+  "settings": {
+    "language": "Langue",
+    "deviceDefault": "Par défaut de l'appareil",
+    "headerColor": "Couleur de l'en-tête",
+    "colors": {
+      "red": "Rouge",
+      "orange": "Orange",
+      "yellow": "Jaune",
+      "green": "Vert",
+      "blue": "Bleu",
+      "indigo": "Indigo",
+      "violet": "Violet"
+    }
+  },
+  "theme": {
+    "switchLabel": "Basculer le mode sombre",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre"
+  },
+  "pwa": {
+    "newContentAvailable": "Nouveau contenu disponible, cliquez sur le bouton recharger pour mettre à jour.",
+    "reload": "Recharger",
+    "close": "Fermer"
   }
 }

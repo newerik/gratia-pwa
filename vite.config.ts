@@ -6,21 +6,42 @@ import { fileURLToPath, URL } from 'node:url';
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const isTauri = Boolean(process.env.TAURI_ENV_PLATFORM || process.env.TAURI_ENV);
+  const host = process.env.TAURI_DEV_HOST;
+
   return {
-    base: env.VITE_BASE_URL || '/',
+    clearScreen: false,
+    base: isTauri ? '/' : env.VITE_BASE_URL || '/',
+    envPrefix: ['VITE_', 'TAURI_ENV_*'],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
+    server: {
+      port: 5173,
+      strictPort: true,
+      host: host || false,
+      hmr: host
+        ? {
+            protocol: 'ws',
+            host,
+            port: 5174,
+          }
+        : undefined,
+      watch: {
+        ignored: ['**/src-tauri/**'],
+      },
+    },
     plugins: [
       react(),
       VitePWA({
+        disable: isTauri,
         registerType: 'autoUpdate',
         injectRegister: 'auto',
 
         pwaAssets: {
-          disabled: false,
+          disabled: isTauri,
           config: true,
         },
 
@@ -32,7 +53,7 @@ export default defineConfig(({ mode }) => {
         },
 
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
           skipWaiting: true,
@@ -47,17 +68,23 @@ export default defineConfig(({ mode }) => {
       }),
     ],
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks: {
-            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-            'mui-vendor': [
-              '@mui/material',
-              '@mui/icons-material',
-              '@emotion/react',
-              '@emotion/styled',
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/](react|react-dom|react-router|react-router-dom)[\\/]/,
+              },
+              {
+                name: 'date-vendor',
+                test: /node_modules[\\/](date-fns|@mui[\\/]x-date-pickers)[\\/]/,
+              },
+              {
+                name: 'mui-vendor',
+                test: /node_modules[\\/](@mui[\\/](material|icons-material)|@emotion[\\/](react|styled))[\\/]/,
+              },
             ],
-            'date-vendor': ['date-fns', '@mui/x-date-pickers'],
           },
         },
       },

@@ -1,0 +1,8 @@
+dist
+dist-android
+dev-dist
+playwright-report
+test-results
+pnpm-lock.yaml
+src-tauri/target
+src-tauri/gen
