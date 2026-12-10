@@ -25,7 +25,7 @@ const JournalTimeline = ({ entries, onSelectEntry, dateLocale }: JournalTimeline
     ? entries.filter((entry) => {
         const formattedDate = format(entry.date, 'PPP', { locale: dateLocale }).toLowerCase();
         return (
-          entry.plainText.toLowerCase().includes(trimmedQuery) ||
+          entry.plainText.replace(/\s+/g, ' ').toLowerCase().includes(trimmedQuery) ||
           formattedDate.includes(trimmedQuery)
         );
       })
@@ -121,18 +121,23 @@ const JournalTimeline = ({ entries, onSelectEntry, dateLocale }: JournalTimeline
                     {format(entry.date, 'PPP', { locale: dateLocale })}
                   </Typography>
                 </Box>
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
+                <Box
+                  dangerouslySetInnerHTML={{ __html: entry.html }}
                   sx={{
-                    display: '-webkit-box',
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: 'vertical',
+                    typography: 'body2',
+                    color: 'text.secondary',
+                    textAlign: 'left',
+                    lineHeight: 1.5,
+                    maxHeight: '9em',
                     overflow: 'hidden',
+                    wordBreak: 'break-word',
+                    '& p, & div': { m: 0 },
+                    '& p + p': { mt: 0.5 },
+                    '& ul, & ol': { m: 0, pl: 2.5 },
+                    '& li': { my: 0.125 },
+                    '& a': { pointerEvents: 'none' },
                   }}
-                >
-                  {entry.plainText}
-                </Typography>
+                />
               </CardActionArea>
             </Paper>
           ))

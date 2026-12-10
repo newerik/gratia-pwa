@@ -91,7 +91,9 @@
     ],
     "archivedPrayersNotice": "{{count}} prière archivée ce jour-là",
     "archivedPrayersNotice_plural": "{{count}} prières archivées ce jour-là",
-    "addToJournal": "Ajouter au journal"
+    "addToJournal": "Ajouter au journal",
+    "copiedToClipboard": "Copié dans le presse-papiers",
+    "copyFailed": "Échec de la copie"
   },
   "settings": {
     "language": "Langue",

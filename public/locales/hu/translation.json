@@ -91,7 +91,9 @@
     ],
     "archivedPrayersNotice": "{{count}} ima archiválva ezen a napon",
     "archivedPrayersNotice_plural": "{{count}} ima archiválva ezen a napon",
-    "addToJournal": "Hozzáadás a naplóhoz"
+    "addToJournal": "Hozzáadás a naplóhoz",
+    "copiedToClipboard": "Vágólapra másolva",
+    "copyFailed": "A másolás sikertelen"
   },
   "settings": {
     "language": "Nyelv",

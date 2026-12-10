@@ -91,7 +91,9 @@
     ],
     "archivedPrayersNotice": "{{count}} Gebet an diesem Tag archiviert",
     "archivedPrayersNotice_plural": "{{count}} Gebete an diesem Tag archiviert",
-    "addToJournal": "Zum Tagebuch hinzufügen"
+    "addToJournal": "Zum Tagebuch hinzufügen",
+    "copiedToClipboard": "In die Zwischenablage kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen"
   },
   "settings": {
     "language": "Sprache",

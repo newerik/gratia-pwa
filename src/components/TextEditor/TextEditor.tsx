@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Box,
   IconButton,
@@ -42,6 +42,7 @@ import { EMOJIS } from './emojis';
 export interface TextEditorProps {
   content: string;
   onChange: (e: ContentEditableEvent) => void;
+  onFlush?: (html: string) => void;
   theme: Theme;
 }
 
@@ -68,9 +69,24 @@ const CustomBtnOutdent = createButton('Outdent', <FormatIndentDecrease />, 'outd
 const CustomBtnIndent = createButton('Indent', <FormatIndentIncrease />, 'indent');
 const CustomBtnClearFormatting = createButton('Clear formatting', <FormatClear />, 'removeFormat');
 
-const TextEditor = ({ content, onChange, theme }: TextEditorProps) => {
+const TextEditor = ({ content, onChange, onFlush, theme }: TextEditorProps) => {
   const { t } = useTranslation();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const editorElRef = useRef<HTMLDivElement | null>(null);
+  const onFlushRef = useRef(onFlush);
+
+  useEffect(() => {
+    onFlushRef.current = onFlush;
+  }, [onFlush]);
+
+  useLayoutEffect(() => {
+    const el = editorElRef.current;
+    return () => {
+      if (el) {
+        onFlushRef.current?.(el.innerHTML);
+      }
+    };
+  }, []);
 
   // Selection state to restore focus
   const savedSelection = useRef<Range | null>(null);
@@ -276,6 +292,7 @@ const TextEditor = ({ content, onChange, theme }: TextEditorProps) => {
           )}
         </EditorToolbar>
         <Editor
+          ref={editorElRef}
           value={content}
           onChange={onChange}
           containerProps={{ style: { flexGrow: 1, overflowY: 'auto', minHeight: 0 } }}

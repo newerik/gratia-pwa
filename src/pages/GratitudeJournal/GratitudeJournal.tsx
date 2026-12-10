@@ -7,7 +7,6 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CloseIcon from '@mui/icons-material/Close';
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import ViewAgendaOutlinedIcon from '@mui/icons-material/ViewAgendaOutlined';
 import VolunteerActivismOutlinedIcon from '@mui/icons-material/VolunteerActivismOutlined';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -15,6 +14,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar';
 import { addDays, format, isToday, subDays } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { ContentEditableEvent } from 'react-simple-wysiwyg';
 import DayWithDot from '@/components/DayWithDot';
 import type { DayWithDotProps } from '@/components/DayWithDot';
@@ -41,6 +41,9 @@ const GratitudeJournal = () => {
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
   const dateLocale = useDateLocale();
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+
   const [viewMode, setViewMode] = useState<JournalViewMode>('calendar');
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [content, setContent] = useState<string>(
@@ -48,10 +51,24 @@ const GratitudeJournal = () => {
   );
   const [highlightedDays, setHighlightedDays] = useState<Set<string>>(getInitialHighlightedDays);
   const [allEntries, setAllEntries] = useState<JournalEntrySummary[]>(loadAllJournalEntries);
-  const [isEditing, setIsEditing] = useState(false);
+  const isEditing = searchParams.get('edit') === '1';
   const [justSaved, setJustSaved] = useState(false);
   const [dismissedPrayerDates, setDismissedPrayerDates] = useState<Set<string>>(() => new Set());
   const savedTimerRef = useRef<number | null>(null);
+  const hasPushedEditorHistoryRef = useRef(false);
+
+  const selectedDateStr = format(selectedDate, 'yyyy-MM-dd');
+  const selectedDateStrRef = useRef(selectedDateStr);
+
+  useEffect(() => {
+    selectedDateStrRef.current = selectedDateStr;
+  }, [selectedDateStr]);
+
+  useEffect(() => {
+    if (!isEditing) {
+      hasPushedEditorHistoryRef.current = false;
+    }
+  }, [isEditing]);
 
   useEffect(() => {
     return () => {
@@ -71,7 +88,25 @@ const GratitudeJournal = () => {
     }, 2000);
   };
 
-  const selectedDateStr = format(selectedDate, 'yyyy-MM-dd');
+  const openEditor = () => {
+    if (isEditing) return;
+    hasPushedEditorHistoryRef.current = true;
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('edit', '1');
+    setSearchParams(nextParams);
+  };
+
+  const closeEditor = () => {
+    if (!isEditing) return;
+    if (hasPushedEditorHistoryRef.current) {
+      hasPushedEditorHistoryRef.current = false;
+      navigate(-1);
+      return;
+    }
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('edit');
+    setSearchParams(nextParams, { replace: true });
+  };
 
   const updateHighlightedDay = (dateStr: string, html: string) => {
     setHighlightedDays((prev) => {
@@ -94,11 +129,27 @@ const GratitudeJournal = () => {
     markSaved();
   };
 
+  const handleFlushEditorContent = (targetDate: Date, html: string) => {
+    const targetDateStr = format(targetDate, 'yyyy-MM-dd');
+    const storageKey = getStorageKey(targetDate);
+    const currentStored = localStorage.getItem(storageKey) || '';
+    if (html === currentStored) return;
+
+    localStorage.setItem(storageKey, html);
+    updateHighlightedDay(targetDateStr, html);
+    setAllEntries(loadAllJournalEntries());
+    if (targetDateStr === selectedDateStrRef.current) {
+      setContent(html);
+    }
+    markSaved();
+  };
+
   const handleDateChange = (value: Date | null) => {
     if (!value) return;
+    selectedDateStrRef.current = format(value, 'yyyy-MM-dd');
     setSelectedDate(value);
     setContent(localStorage.getItem(getStorageKey(value)) || '');
-    setIsEditing(false);
+    closeEditor();
     setJustSaved(false);
   };
 
@@ -128,7 +179,6 @@ const GratitudeJournal = () => {
 
   const dateTitle = format(selectedDate, 'PPP', { locale: dateLocale });
   const displayTitle = isToday(selectedDate) ? `${dateTitle} (${t('common.today')})` : dateTitle;
-  const hasContent = !isContentEmpty(content);
 
   const frostedCardSx = {
     borderRadius: 3,
@@ -199,7 +249,7 @@ const GratitudeJournal = () => {
                   size="small"
                   startIcon={<ViewAgendaOutlinedIcon fontSize="small" />}
                   onClick={() => {
-                    setIsEditing(false);
+                    closeEditor();
                     setViewMode('timeline');
                   }}
                   aria-pressed={viewMode === 'timeline'}
@@ -293,11 +343,7 @@ const GratitudeJournal = () => {
                 >
                   <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
                     {isEditing ? (
-                      <IconButton
-                        onClick={() => setIsEditing(false)}
-                        size="small"
-                        aria-label={t('common.back')}
-                      >
+                      <IconButton onClick={closeEditor} size="small" aria-label={t('common.back')}>
                         <ArrowBackIcon fontSize="small" />
                       </IconButton>
                     ) : (
@@ -342,17 +388,6 @@ const GratitudeJournal = () => {
                       </Button>
                     )}
 
-                    {!isEditing && hasContent && (
-                      <Button
-                        size="small"
-                        startIcon={<EditOutlinedIcon fontSize="small" />}
-                        onClick={() => setIsEditing(true)}
-                        sx={{ textTransform: 'none', borderRadius: 999 }}
-                      >
-                        {t('common.edit')}
-                      </Button>
-                    )}
-
                     {isEditing && (
                       <>
                         {justSaved && (
@@ -371,7 +406,7 @@ const GratitudeJournal = () => {
                         <Button
                           size="small"
                           variant="contained"
-                          onClick={() => setIsEditing(false)}
+                          onClick={closeEditor}
                           sx={{ textTransform: 'none', borderRadius: 999 }}
                         >
                           {t('common.done')}
@@ -441,13 +476,15 @@ const GratitudeJournal = () => {
                   }}
                 >
                   {isEditing ? (
-                    <TextEditor content={content} onChange={handleContentChange} theme={theme} />
-                  ) : (
-                    <JournalView
+                    <TextEditor
+                      key={selectedDateStr}
                       content={content}
-                      onEdit={() => setIsEditing(true)}
-                      prompts={prompts}
+                      onChange={handleContentChange}
+                      onFlush={(html) => handleFlushEditorContent(selectedDate, html)}
+                      theme={theme}
                     />
+                  ) : (
+                    <JournalView content={content} onEdit={openEditor} prompts={prompts} />
                   )}
                 </Box>
               </Paper>
